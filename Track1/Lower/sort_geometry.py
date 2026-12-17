@@ -2,6 +2,7 @@
 
 import numpy as np
 from ..RestoreKit import motor
+from ..layout import pan_origin
 
 
 def project(xy, z, pitch, roll, arm, limits, dx=0.019):
@@ -12,7 +13,7 @@ def project(xy, z, pitch, roll, arm, limits, dx=0.019):
     d = np.asarray(roll)[:, None] - 0.048682
     z = np.asarray(z)[:, None]
     ca, sa = np.cos(c), np.sin(c)
-    x, y = xy - np.array([0.0388353, 0.30 * (1 - arm)])
+    x, y = xy - pan_origin(arm)
     local = dx * np.cos(d) + 0.0002 * np.sin(d)
     lateral = -0.000177 + dx * np.sin(d) - 0.0002 * np.cos(d)
     radius = np.sqrt(x * x + y * y - lateral * lateral)

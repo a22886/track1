@@ -2,6 +2,7 @@
 
 import numpy as np
 from .photo import W
+from ..layout import pan_origin
 
 
 def smooth(u):
@@ -10,7 +11,7 @@ def smooth(u):
 
 
 def joints(xy, z, arm):
-    dx, dy = xy[:, 0] - 0.0388353, xy[:, 1] - 0.30 * (1 - arm)
+    dx, dy = (xy - pan_origin(arm)).T
     r = np.hypot(dx, dy)
     if np.any(r > 0.244) or np.any(r < 0.078):
         raise ValueError("Outside trained arm range")
@@ -23,26 +24,22 @@ def joints(xy, z, arm):
     return basis @ W["motion"]
 
 
-def command(q, arm, observation=None):
-    """Predict native actions. Stack also observes the approach to the grasp."""
-    result = np.column_stack([q, np.ones(len(q))]) @ W["pose_head"][arm]
-    if observation is not None:
-        sent, measured = observation
-        x, y = sent[1:3] / 20
-        r, s = np.clip((measured[1:3] - sent[1:3]) / 4, -1, 1)
-        context = np.array([r, s, r * x, r * y, s * x, s * y, r * r, r * s, s * s])
-        a, b = q[:, 1], q[:, 2]
-        features = np.column_stack(
-            [a ** (d - i) * b**i for d in range(4) for i in range(d + 1)]
-        )
-        pred = np.einsum("ni,j,ijk->nk", features, context, W["action_head"])
-        result[:, 1:4] += np.clip(pred, -4, 4)
-    return result
+# Geometry and Sort demonstrations use the published course coordinate frame.
+# These are data conversions only. Console inputs/outputs go through the v2
+# scale hook, or the v2 degree interface, at the policy boundary.
+LO, HI = W["course_ranges"].transpose(2, 0, 1)
+PER_UNIT = (HI - LO) * (2 * np.pi / 4096) / np.array([200] * 5 + [100])
+ZERO = (LO - 2048) * (2 * np.pi / 4096) + PER_UNIT * np.array([100] * 5 + [0])
+DEGREES = (HI - LO) * (360 / 4095 / 200)
+DEGREES[:, 5] = 1.0
+
+
+def command(q, arm):
+    return (q - ZERO[arm]) / PER_UNIT[arm]
 
 
 def posture(samples, arm):
-    """Decode only the Sort network's own latent posture features."""
-    return np.column_stack([samples, np.ones(len(samples))]) @ W["sort_head"][arm]
+    return samples * PER_UNIT[arm] + ZERO[arm]
 
 
 def offset(x, theta):

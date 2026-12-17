@@ -6,6 +6,8 @@ import numpy as np
 
 from . import motor, skill_q
 from .photo import wrap
+from .feedback import Feedback
+from ..layout import BLOCK_MM
 
 
 RATE = np.array([3.5, 6, 6, 3.5, 3, 5])
@@ -27,8 +29,18 @@ class Skill:
         self.turn = wrap(self.dst[3] - self.yaw)
         self.a = self.src[:2] / 1000 + motor.offset(-0.019, self.yaw)
         self.b = self.dst[:2] / 1000 + motor.offset(-0.009, self.yaw + self.turn)
-        self.floor = np.array([0.110 + 0.03 * self.src[2], 0.115 + 0.03 * self.dst[2]])
-        self.approach = None
+        self.floor = np.array(
+            [
+                0.110 + BLOCK_MM / 1000 * self.src[2],
+                0.115 + BLOCK_MM / 1000 * self.dst[2],
+            ]
+        )
+        self.correction = np.zeros(3)
+        self.trimmed = set()
+        self.is_sort = False
+        self.closed, self.open = motor.command(
+            np.array([[0.0] * 5 + [0.045], [0.0] * 5 + [0.73]]), self.arm
+        )[:, 5]
         self.high = 0.192 if max(self.src[2], self.dst[2]) >= 2 else 0.182
         self.clearance = int(max(self.src[2], self.dst[2]) >= 1)
         self.axis = np.array([0, 0, 4, 2], int)
@@ -37,8 +49,7 @@ class Skill:
         self.queue = deque()
         self.ticks = 0
         self.trace = []
-        self.first_readback = None
-        self.changed = False
+        self.guard = Feedback()
 
     def joint_map(self, coords):
         # Calibrated coordinates shared by all actions. Inputs may change in
@@ -49,7 +60,8 @@ class Skill:
         q = motor.joints(self.a + (self.b - self.a) * u[:, None], z, self.arm)
         q[:, 4] += np.deg2rad(self.yaw + u * self.turn)
         q[:, 5] = 0.045 + 0.685 * jaw
-        target = motor.command(q, self.arm, self.approach)
+        target = motor.command(q, self.arm)
+        target[:, 1:4] += self.correction
         # The calibrated parked posture folds the wrist below the working
         # plane. Nonlinear base coordinates provide clearance near the stand.
         f = motor.smooth(deploy)
@@ -59,8 +71,10 @@ class Skill:
         )
         cmd[:, 3] -= 29 * np.sin(np.pi * f)
         bounded = np.clip(cmd, *self.bounds)
-        if not np.isfinite(cmd).all() or np.max(abs(bounded - cmd)) > 6:
-            raise ValueError("RL joint target exceeds native position range")
+        # A free-space wrist pose can saturate at the v2 limit. Interpolate
+        # to the bounded pose and use that same endpoint on the next step.
+        if not np.isfinite(cmd).all():
+            raise ValueError("Nonfinite joint target")
         if np.any(
             (np.max(abs(bounded - cmd), 1) > 1) & (lift < 0.16) & (deploy > 0.98)
         ):
@@ -96,31 +110,37 @@ class Skill:
             )
         return rows
 
-    def step(self, measured):
-        # A frozen state stream must not build up a large displacement.
-        # Ignore the first encoder transition. Test exact repetition only
-        # while the remaining startup targets are changing.
-        if 2 <= self.ticks <= START_FRAMES:
-            if self.first_readback is None:
-                self.first_readback = measured[:5].copy()
-            self.changed |= not np.array_equal(measured[:5], self.first_readback)
-            if self.ticks == START_FRAMES and not self.changed:
-                raise ValueError(
-                    f"All five joint readings repeated after startup on the {('left', 'right')[self.arm]} arm. "
-                    "Check target/readback. "
-                    f"Last requested {self.last[:5].round(3).tolist()}, "
-                    f"readback {measured[:5].astype(float).round(3).tolist()} in normalized units."
-                )
+    def step(self, measured, images):
+        guard = self.guard
+        guard.observe(measured)
+        if self.ticks >= START_FRAMES and not guard.started:
+            if not guard.progress(self.last[:5] - self.h[:5]):
+                return guard.pause(self.arm, self.last, "no sustained startup motion")
+            guard.started = True
+            guard.resume()
         if not self.queue:
-            # These are command phases. Only the evaluator can score a grasp.
             if self.axis[3] == 0 and self.phase == 0:
+                if not guard.check_jaw(self, images):
+                    return guard.pause(self.arm, self.last, "gripper did not close")
                 self.phase = 1
             elif self.phase == 1 and self.axis[3] > 0:
                 self.phase = 2
             state = [*self.axis.tolist(), self.phase, self.clearance]
             index, _ = skill_q.select(state, self.path)
-            if self.m["on"] and index == 5 and self.approach is None:
-                self.approach = (self.last.copy(), measured.copy())
+            if (
+                self.m["on"]
+                and index == 5
+                and self.axis[2] == 1
+                and self.phase not in self.trimmed
+            ):
+                delta = guard.trim(self.last, self.phase)
+                if delta is None:
+                    return guard.pause(
+                        self.arm, self.last, "waiting for stable feedback"
+                    )
+                self.correction = delta
+                self.trimmed.add(self.phase)
+                guard.resume()
             self.trace.append(
                 dict(tick=self.ticks, state=state, cmd=skill_q.NAMES[index])
             )
@@ -135,6 +155,9 @@ class Skill:
                 raise ValueError("Lower motion outside workspace")
             self.queue.extend(self.interpolate(index, goal))
             self.axis = goal
+        if guard.started and guard.ahead(self.last, self.queue[0], RATE):
+            return guard.pause(self.arm, self.last, "waiting for joint feedback")
+        guard.resume()
         self.last = self.queue.popleft()
         self.ticks += 1
         return self.last.copy()

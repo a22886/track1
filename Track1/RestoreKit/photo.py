@@ -4,6 +4,7 @@ import cv2
 import numpy as np
 from pathlib import Path
 from . import vision_net as vn
+from ..layout import BLOCK_MM
 
 ROOT = Path(__file__).resolve().parent
 with np.load(ROOT / "weights.npz") as d:
@@ -132,7 +133,15 @@ def parts(rgb, required=None):
         ) < 0.25 * len(pixels):
             continue
         if key in found:
-            raise ValueError("Cannot separate similar colors: " + key)
+            # Nearby hue peaks can be two shades of one painted block.
+            old = found[key]
+            if np.linalg.norm(np.array([x + w * 0.5, y + hgt * 0.5]) - old[1]) < 50:
+                mask = cv2.bitwise_or(old[0], mask)
+                area = mask.sum()
+            elif area < 0.25 * old[2]:
+                continue
+            elif old[2] >= 0.25 * area:
+                raise ValueError("Two separate candidates for " + key)
         u = cv2.moments(mask)
         found[key] = (mask, np.array([u["m10"], u["m01"]]) / u["m00"], area, hue)
     return found
@@ -140,8 +149,8 @@ def parts(rgb, required=None):
 
 def polygon(xy, k, yaws):
     a = np.deg2rad(np.asarray(yaws).reshape(-1, 1) + np.arange(4) * 90 + 45)
-    p = np.stack([np.cos(a), np.sin(a)], -1) * (15 * np.sqrt(2)) + xy
-    return np.concatenate([project(p, 30 * k), project(p, 30 * (k + 1))], 1)
+    p = np.stack([np.cos(a), np.sin(a)], -1) * (BLOCK_MM / np.sqrt(2)) + xy
+    return np.concatenate([project(p, BLOCK_MM * k), project(p, BLOCK_MM * (k + 1))], 1)
 
 
 def shape(poly, off):
@@ -175,7 +184,7 @@ def fit_column(f, keys):
             hull = cv2.convexHull(cv2.findNonZero(m))
             cv2.fillConvexPoly(m, hull, 1)
             uv0 = np.array(cv2.mean(cv2.findNonZero(m))[:2]) + off
-            xy = inverse(uv0, 30 * k + 15)
+            xy = inverse(uv0, BLOCK_MM * (k + 0.5))
         score = -1.0
         nz = int(m.sum())
         best = None
@@ -200,7 +209,9 @@ def fit_column(f, keys):
                 raise ValueError("Hidden block " + name)
             if level == 0 and k == ht:
                 estimate = np.array(cv2.mean(cv2.findNonZero(best[1]))[:2]) + off
-                xy += inverse(uv0, 30 * k + 15) - inverse(estimate, 30 * k + 15)
+                xy += inverse(uv0, BLOCK_MM * (k + 0.5)) - inverse(
+                    estimate, BLOCK_MM * (k + 0.5)
+                )
                 score = -1
         if score < (0.84 if k == ht else 0.51):
             raise ValueError(
@@ -260,7 +271,7 @@ def refine(f, orders, poses):
     for c, z, uv in zip(keys, pred, coords):
         lv = vn.softmax(z[4:7])
         ht = vn.softmax(z[7:10])
-        pos = inverse(uv, 30 * ht.argmax() + 15) + 2 * z[:2]
+        pos = inverse(uv, BLOCK_MM * (ht.argmax() + 0.5)) + 2 * z[:2]
         info[c] = dict(
             xy=pos.tolist(),
             level=int(lv.argmax()),

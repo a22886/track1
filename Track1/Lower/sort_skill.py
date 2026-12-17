@@ -9,6 +9,7 @@ from ..RestoreKit import rl_motor, motor
 from ..sort_polar import image_latents
 from ..sort_rgb import blocks, orientations
 from .sort_geometry import project
+from ..layout import LEFT_BASE_Y_MM, PAN_X_MM, SORT_GOALS, pan_origin
 
 READOUT = Path(__file__).resolve().parents[1] / "Multitask.npz"
 
@@ -52,6 +53,7 @@ class SortSkill(rl_motor.Skill):
         super().__init__(move, home, limits, path)
         if (self.arm, move["color"]) not in ((0, "G"), (1, "R")):
             raise ValueError("Expected left green, right red")
+        self.is_sort = True
         self.clearance = 1
         q = tables[self.arm]
         self.park = q[0]
@@ -63,9 +65,7 @@ class SortSkill(rl_motor.Skill):
         self.heights = 1 - motor.smooth(np.linspace(0, 1, 25))
         raw = motor.posture(q[1:26], self.arm)
         # The fixed finger would pass through the shoulder at short radius.
-        radius = np.linalg.norm(
-            self.src[:2] / 1000 - [0.0388353, 0.30 * (1 - self.arm)]
-        )
+        radius = np.linalg.norm(self.src[:2] / 1000 - pan_origin(self.arm))
         if radius < 0.124 and abs(raw[-1, 4]) < np.deg2rad(66):
             equivalent = raw[:, 4] + np.pi / 2
             rotated = raw.copy()
@@ -80,14 +80,16 @@ class SortSkill(rl_motor.Skill):
             # for reach and correct only large in-plane errors.
             d = raw[-1, 4] - 0.048682
             direction = np.arctan2(
-                self.src[1] - 300 * (1 - self.arm), self.src[0] - 38.8353
+                self.src[1] - LEFT_BASE_Y_MM * (1 - self.arm), self.src[0] - PAN_X_MM
             )
             axis = d + direction - np.arcsin(0.019 * np.sin(d) / radius)
             err = (self.src[3] - np.rad2deg(axis) + 45) % 90 - 45
             raw[:, 4] += np.deg2rad(np.clip(err - np.clip(err, -16, 16), -19, 19))
         # In the corner near the opposite shoulder use an adjacent pair
         # of faces. This keeps the wrist housing clear of the parked arm.
-        near_left_base = np.hypot(self.src[0] - 38.8353, self.src[1] - 300) < 115
+        near_left_base = (
+            np.hypot(self.src[0] - PAN_X_MM, self.src[1] - LEFT_BASE_Y_MM) < 115
+        )
         if self.arm == 1 and near_left_base and raw[-1, 4] < -np.pi / 4:
             raw[:, 4] += np.pi / 2
         start = raw[-1, 1:4].sum()
@@ -137,8 +139,8 @@ class SortSkill(rl_motor.Skill):
         if self.arm == 0:
             cmd += (self.wait - self.h) * (u * (1 - a))[:, None]
         bounded = np.clip(cmd, *self.bounds)
-        if not np.isfinite(cmd).all() or np.max(abs(bounded - cmd)) > 6:
-            raise ValueError("Sort joint target exceeds native position range")
+        if not np.isfinite(cmd).all():
+            raise ValueError("Nonfinite Sort joint target")
         if np.any((np.max(abs(bounded - cmd), 1) > 1) & (z < 0.16) & (deploy > 0.98)):
             raise ValueError("Sort contact pose outside limits")
         return bounded
