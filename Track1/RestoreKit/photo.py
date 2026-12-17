@@ -1,11 +1,8 @@
 """Recover visible colored columns in the calibrated, distorted course front view."""
 
 import cv2
-import base64
-from functools import lru_cache
 import numpy as np
 from pathlib import Path
-from .s2r_camera import register, rectify
 from . import vision_net as vn
 
 ROOT = Path(__file__).resolve().parent
@@ -54,11 +51,23 @@ def distance(h, h0):
     return abs((h.astype(np.int16) - int(h0) + 90) % 180 - 90)
 
 
-def parts(rgb):
+def parts(rgb, required=None):
     h, s, v = cv2.split(hsv_image(rgb))
-    valid = (s > 68) & (v > 45)
+    # In bright recordings the green paint can be pale while the tabletop
+    # is nearly white. Require actual green chroma before collecting it.
+    pale_green = (h >= 45) & (h <= 77) & (s > 45) & (v >= 180)
+    valid = ((s > 68) | pale_green) & (v > 45)
     valid[:62] = False
     valid[375:] = False
+    if required is not None:
+        # Course tasks use red and green. Ignore unrelated hues *before*
+        # making peaks, testing contours, or raising ambiguity errors.
+        wanted = np.zeros_like(valid)
+        if "R" in required:
+            wanted |= (h <= 7) | (h >= 170)
+        if "G" in required:
+            wanted |= (h >= 45) & (h <= 77)
+        valid &= wanted
     # Find peaks from saturated pixels. White and dark lettering are not part of the color vote.
     hist = np.bincount(h[valid], minlength=180)
     window = np.sum([np.roll(hist, k) for k in range(-4, 5)], axis=0)
@@ -74,12 +83,16 @@ def parts(rgb):
             if all(abs((mid - k + 90) % 180 - 90) >= 11 for k in peaks):
                 peaks.append(mid)
     if not peaks:
+        if required is not None:
+            return {}
         raise ValueError("No saturated blocks")
     d = np.stack([distance(h, k) for k in peaks])
     closest = d.argmin(0)
     found = {}
     for idx, hue in enumerate(peaks):
         key = min(CLASSES, key=lambda k: abs((CLASSES[k] - hue + 90) % 180 - 90))
+        if required is not None and key not in required:
+            continue
         m = (valid & (closest == idx) & (d[idx] <= 10)).astype("uint8")
         m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
         m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
@@ -204,102 +217,6 @@ def fit_column(f, keys):
     return out
 
 
-def face_tile(img, pose):
-    """Warp only a visible top face into a canonical square. No OCR or identity labels."""
-    x, y, k, yaw, _ = pose
-    pts = polygon([x, y], k, [yaw])[0, [6, 5, 4, 7]].astype("float32")
-    mat = cv2.getPerspectiveTransform(
-        pts, np.float32([[0, 0], [47, 0], [47, 47], [0, 47]])
-    )
-    return cv2.warpPerspective(img, mat, (48, 48))
-
-
-def face_mark(img, pose):
-    tile = face_tile(img, pose)[5:-5, 5:-5]
-    _, s, v = cv2.split(cv2.cvtColor(tile, cv2.COLOR_RGB2HSV))
-    ink = (s < np.percentile(s, 78) * 0.62) | (v < np.percentile(v, 67) * 0.49)
-    if not 0.045 < ink.mean() < 0.55:
-        return None
-    return base64.b64encode(np.packbits(ink).tobytes()).decode("ascii")
-
-
-def classic_turn(live, goal, key):
-    """Target change in degrees for a clearly matching visible glyph, else None."""
-    if not all(key in view.get("marks", {}) for view in (live, goal)):
-        return None
-    a, b = [
-        np.unpackbits(
-            np.frombuffer(base64.b64decode(view["marks"][key]), dtype="uint8")
-        )[: 38**2]
-        .reshape(38, 38)
-        .astype("float32")
-        for view in (live, goal)
-    ]
-    scores = [
-        float(
-            cv2.matchTemplate(np.pad(np.rot90(a, j), 2), b, cv2.TM_CCOEFF_NORMED).max()
-        )
-        for j in range(4)
-    ]
-    j = int(np.argmax(scores))
-    diff = goal["poses"][key][3] - live["poses"][key][3] + 90 * j
-    turn = (diff + 180) % 360 - 180
-    if scores[j] < 0.60:
-        return None
-    if scores[j] - sorted(scores)[-2] < 0.055:
-        # Two nearly equal, opposite matches can still distinguish horizontal
-        # from vertical lettering. Don't request a half turn on that evidence.
-        if (
-            max(scores[j - 1], scores[(j + 1) % 4]) > scores[j] - 0.15
-            or abs(turn) > 120
-        ):
-            return None
-        if scores[j] - scores[(j + 2) % 4] < 0.015:
-            return (diff + 90) % 180 - 90
-    return turn
-
-
-@lru_cache(128)
-def pair_probs(a, b):
-    fields = [
-        np.frombuffer(base64.b64decode(x), np.uint8).reshape(32, 32).astype("f") / 255
-        for x in (a, b)
-    ]
-    return vn.quadrant(*fields)
-
-
-@lru_cache(128)
-def supports_rotation(a, b, q):
-    x, y = [
-        np.frombuffer(base64.b64decode(v), np.uint8).reshape(32, 32) for v in (a, b)
-    ]
-    scores = [
-        cv2.matchTemplate(np.pad(np.rot90(x, j), 4), y, cv2.TM_CCOEFF_NORMED).max()
-        for j in range(4)
-    ]
-    return scores[q] >= 0.80 and scores[q] - max(scores[:q] + scores[q + 1 :]) >= 0.05
-
-
-def mark_turn(live, goal, key):
-    if "vision" not in live and "vision" not in goal:
-        return classic_turn(live, goal, key)
-    if not all(key in v["marks"] for v in (live, goal)):
-        return None
-    p = pair_probs(live["marks"][key], goal["marks"][key])
-    q = int(p.argmax())
-    if q == 4 or p[q] < 0.80:
-        return None
-    diff = goal["poses"][key][3] - live["poses"][key][3]
-    turn = float((diff + 90 * q + 180) % 360 - 180)
-    # Ambiguous strokes and nearly symmetric letters must not trigger a
-    # speculative half-turn, especially on noisy intermediate surfaces.
-    if (p[q] < 0.90 or abs(turn) > 140) and not supports_rotation(
-        live["marks"][key], goal["marks"][key], q
-    ):
-        return None
-    return turn
-
-
 def column_inputs(f, order):
     top = order[-1]
     m = f[top][0].copy()
@@ -382,86 +299,3 @@ def refine(f, orders, poses):
             if p["level"] == v[2] and p["norm"] > 0.64 and abs(delta) < 12:
                 v[3] = float(wrap(v[3] + delta * (0.40 if c == top else 0.20)))
     return info
-
-
-def decode(rgb, expected=None, warp=True, learned=True):
-    if warp:
-        tf, gain, corr = register(W["board"], rgb)
-        img = rectify(rgb, tf, gain)
-    else:
-        img = rgb
-        corr = 1.0
-    f = parts(img)
-    if expected is not None and set(f) != set(expected):
-        raise ValueError(
-            "Need " + "".join(sorted(expected)) + " / visible " + "".join(sorted(f))
-        )
-    if not 2 <= len(f) <= 6:
-        raise ValueError("Need 2 to 6 distinct, visible colors. Seen " + "".join(f))
-    # Join only close fragments. Vertically aligned cubes look displaced radially
-    # because the perspective center is behind the camera, not on the table.
-    groups = []
-    for c in f:
-        near = [
-            g for g in groups if any(np.linalg.norm(f[c][1] - f[j][1]) < 48 for j in g)
-        ]
-        if not near:
-            groups.append([c])
-        else:
-            for g in near:
-                groups.remove(g)
-            groups.append([c] + sum(near, []))
-    poses = {}
-    marks = {}
-    orders = []
-    for group in groups:
-        if len(group) > 3:
-            raise ValueError("Crowded layout")
-        top = max(group, key=lambda j: f[j][2])
-        other = sorted(
-            (c for c in group if c != top),
-            key=lambda j: np.linalg.norm(f[j][1] - CENTER),
-        )
-        orders.append(other + [top])
-        poses.update(fit_column(f, orders[-1]))
-    extra = {}
-    if learned:
-        extra["vision"] = refine(f, orders, poses)
-    for order in orders:
-        top = order[-1]
-        if learned:
-            face = cv2.resize(
-                face_tile(img, poses[top]), (40, 40), interpolation=cv2.INTER_AREA
-            )
-            ink = vn.ink_map(face[4:-4, 4:-4])
-            mark = None
-            if 0.022 < float((ink > 0.4).mean()) < 0.66:
-                mark = base64.b64encode(
-                    np.rint(255 * ink).astype(np.uint8).tobytes()
-                ).decode("ascii")
-        else:
-            mark = face_mark(img, poses[top])
-        if mark:
-            marks[top] = mark
-    return dict(
-        poses=poses,
-        hue={c: int(f[c][3]) for c in f},
-        marks=marks,
-        correlation=round(corr, 4),
-        **extra,
-    ), img
-
-
-def overlay(result, img):
-    out = img.copy()
-    for c, (x, y, k, deg, score) in result["poses"].items():
-        poly = np.rint(polygon([x, y], k, [deg])[0, 4:]).astype("int32")
-        cv2.polylines(out, [poly], True, (245, 246, 139), 1, cv2.LINE_AA)
-        u, v = poly.mean(0).astype(int)
-        label = f"{c} L{k + 1} {deg:+.1f}"
-        pt = (max(1, min(u - 40, 532)), v + 44 - 82 * (k == 1) + 30 * (k == 2))
-        for color, size in [((15, 25, 38), 3), ((255, 255, 255), 1)]:
-            cv2.putText(
-                out, label, pt, cv2.FONT_HERSHEY_SIMPLEX, 0.43, color, size, cv2.LINE_AA
-            )
-    return out

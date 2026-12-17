@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
-SHAPE = (6, 7, 5, 3, 3, 2, 2)
+SHAPE = (6, 7, 5, 3, 3, 2)
 NAMES = (
     "EXTEND",
     "RETRACT",

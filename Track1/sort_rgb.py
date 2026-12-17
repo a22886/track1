@@ -10,7 +10,11 @@ class MissingCube(ValueError):
 
 def _centers(front):
     """Return [[red_u, red_v], [green_u, green_v]] from one RGB frame."""
-    if not isinstance(front, np.ndarray) or front.shape != (480, 640, 3) or front.dtype != np.uint8:
+    if (
+        not isinstance(front, np.ndarray)
+        or front.shape != (480, 640, 3)
+        or front.dtype != np.uint8
+    ):
         raise ValueError("Expected a uint8 RGB 480 x 640 x 3 image")
     r, g, b = front.astype(np.int16).transpose(2, 0, 1)
     masks = (
@@ -19,8 +23,12 @@ def _centers(front):
     )
     centers = []
     for name, mask in masks:
-        binary = cv2.morphologyEx(mask.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
-        contours, _ = cv2.findContours(binary, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        binary = cv2.morphologyEx(
+            mask.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)
+        )
+        contours, _ = cv2.findContours(
+            binary, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE
+        )
         if not contours:
             raise MissingCube(f"No {name} cube visible")
         contour = cv2.convexHull(max(contours, key=cv2.contourArea))
@@ -45,7 +53,11 @@ def orientations(front):
     workspace. The estimate is intended as an extra observation feature, not as
     a replacement for the measured joint state.
     """
-    if not isinstance(front, np.ndarray) or front.shape != (480, 640, 3) or front.dtype != np.uint8:
+    if (
+        not isinstance(front, np.ndarray)
+        or front.shape != (480, 640, 3)
+        or front.dtype != np.uint8
+    ):
         raise ValueError("Expected a uint8 RGB 480 x 640 x 3 image")
     r, g, b = front.astype(np.int16).transpose(2, 0, 1)
     masks = (
@@ -54,8 +66,12 @@ def orientations(front):
     )
     yaws = []
     for name, mask in masks:
-        binary = cv2.morphologyEx(mask.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
-        contours, _ = cv2.findContours(binary, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        binary = cv2.morphologyEx(
+            mask.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)
+        )
+        contours, _ = cv2.findContours(
+            binary, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE
+        )
         if not contours:
             raise MissingCube(f"No {name} cube visible")
         contour = cv2.convexHull(max(contours, key=cv2.contourArea))

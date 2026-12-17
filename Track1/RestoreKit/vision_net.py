@@ -14,17 +14,6 @@ def weights():
         return dict(f)
 
 
-def ink_map(tile):
-    # Both black and white ink reduce chroma relative to the colored plastic.
-    chroma = np.ptp(tile, axis=2).astype("f")
-    level = np.partition(chroma.ravel(), int(chroma.size * 0.79))[
-        int(chroma.size * 0.79)
-    ]
-    return np.clip((1 - chroma / max(26.0, float(level)) - 0.09) * 1.28, 0, 1).astype(
-        "f"
-    )
-
-
 def vector(uv):
     return (np.asarray(uv, np.float32) - [327.46, 260.84]) / [72.0, 65.0]
 
@@ -54,10 +43,3 @@ def network(x, name, aux=None, params=None):
 def softmax(logits):
     e = np.exp(logits - logits.max(axis=-1, keepdims=True))
     return e / e.sum(axis=-1, keepdims=True)
-
-
-def quadrant(a, b, params=None):
-    left = np.stack([np.rot90(a, k) for k in range(4)])
-    right = np.broadcast_to(b, left.shape)
-    z = network(np.stack([left, right, abs(left - right)], 1), "pair", params=params)
-    return softmax(np.r_[z[:, 0], z[:, 1].mean()])

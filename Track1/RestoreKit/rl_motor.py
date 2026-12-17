@@ -8,12 +8,15 @@ from . import motor, skill_q
 from .photo import wrap
 
 
+RATE = np.array([3.5, 6, 6, 3.5, 3, 5])
+START_FRAMES = 8
+
+
 class Skill:
-    def __init__(self, move, home, limits, path, hue):
+    def __init__(self, move, home, limits, path):
         self.path = path
         self.m = move
         self.arm = move["arm"]
-        self.hue = hue
         self.section = slice(6 * self.arm, 6 * self.arm + 6)
         self.home = home.copy()
         self.h = home[self.section].astype(float)
@@ -21,30 +24,21 @@ class Skill:
         self.src = np.array(move["src"])
         self.dst = np.array(move["dst"])
         self.yaw = wrap(self.src[3])
-        self.turn = move.get("mark_turn")
-        if self.turn is None:
-            self.turn = wrap(self.dst[3] - self.yaw)
-        else:
-            # The square has four equivalent grasp normals.
-            normals = self.yaw + 90 * np.arange(-2, 3)
-            self.yaw = normals[
-                np.argmin(np.maximum(abs(normals), abs(normals + self.turn)))
-            ]
+        self.turn = wrap(self.dst[3] - self.yaw)
         self.a = self.src[:2] / 1000 + motor.offset(-0.019, self.yaw)
         self.b = self.dst[:2] / 1000 + motor.offset(-0.009, self.yaw + self.turn)
-        self.floor = np.array([0.110 + 0.03 * self.src[2], 0.112 + 0.03 * self.dst[2]])
+        self.floor = np.array([0.110 + 0.03 * self.src[2], 0.115 + 0.03 * self.dst[2]])
+        self.approach = None
         self.high = 0.192 if max(self.src[2], self.dst[2]) >= 2 else 0.182
         self.clearance = int(max(self.src[2], self.dst[2]) >= 1)
         self.axis = np.array([0, 0, 4, 2], int)
-        self.contact = 0
+        self.phase = 0
         self.last = self.h.copy()
         self.queue = deque()
         self.ticks = 0
         self.trace = []
-        self.scale, self.offset = motor.mapping(self.arm)
-
-    def wrist_required(self):
-        return not self.queue and self.axis[3] == 0 and self.axis[0] == 5
+        self.first_readback = None
+        self.changed = False
 
     def joint_map(self, coords):
         # Calibrated coordinates shared by all actions. Inputs may change in
@@ -55,7 +49,7 @@ class Skill:
         q = motor.joints(self.a + (self.b - self.a) * u[:, None], z, self.arm)
         q[:, 4] += np.deg2rad(self.yaw + u * self.turn)
         q[:, 5] = 0.045 + 0.685 * jaw
-        target = motor.command(q, self.arm)
+        target = motor.command(q, self.arm, self.approach)
         # The calibrated parked posture folds the wrist below the working
         # plane. Nonlinear base coordinates provide clearance near the stand.
         f = motor.smooth(deploy)
@@ -66,7 +60,7 @@ class Skill:
         cmd[:, 3] -= 29 * np.sin(np.pi * f)
         bounded = np.clip(cmd, *self.bounds)
         if not np.isfinite(cmd).all() or np.max(abs(bounded - cmd)) > 6:
-            raise ValueError("RL joint target exceeds calibrated range")
+            raise ValueError("RL joint target exceeds native position range")
         if np.any(
             (np.max(abs(bounded - cmd), 1) > 1) & (lift < 0.16) & (deploy > 0.98)
         ):
@@ -74,65 +68,68 @@ class Skill:
         return bounded
 
     def interpolate(self, index, goal):
-        if index == 8:
-            return [self.last.copy()] * 4
-        # A single short servo interval, never the rest of the skill.
         n = (8, 8, 8, 9)[index // 2]
-        alpha = np.arange(1, n + 1) / n
+        if self.m["on"] and index == 0 and goal[0] == 5:
+            alpha = 1.0 - np.linspace(1, 0, 17)[1:] ** 3
+        else:
+            alpha = np.arange(1, n + 1) / n
         segment = self.joint_map(self.axis + alpha[:, None] * (goal - self.axis))
+        path = np.vstack([self.last, segment])
+        if self.ticks == 0:
+            # Resample the initial curve by distance to avoid sub-tick starts.
+            distance = np.max(np.abs(np.diff(path[:, :5], axis=0)), axis=1)
+            t = np.r_[0, np.cumsum(distance)]
+            if t[-1] > 0:
+                # Give every task the same gentle start, including the
+                # longer first Sort segment. Keep the endpoint unchanged.
+                start = min(t[-1], 0.55 * START_FRAMES)
+                grid = np.linspace(0, start, START_FRAMES + 1)
+                rest = int(np.ceil((t[-1] - start) / 2))
+                if rest:
+                    grid = np.r_[grid, np.linspace(start, t[-1], rest + 1)[1:]]
+                path = np.stack([np.interp(grid, t, col) for col in path.T], axis=1)
         rows = []
-        prev = self.last
-        for row in segment:
-            k = max(1, int(np.ceil(np.max(abs(row - prev) / [3.5, 6, 6, 3.5, 3, 5]))))
-            rows.extend(prev + (row - prev) * (i / k) for i in range(1, k + 1))
-            prev = row
+        for start, end in zip(path, path[1:]):
+            count = max(1, int(np.ceil(np.max(abs(end - start) / RATE))))
+            rows.extend(
+                start + (end - start) * (j / count) for j in range(1, count + 1)
+            )
         return rows
 
-    def step(self, q, obs):
-        if not self.queue:
-            if len(self.trace) >= 95 or self.ticks >= 530:
-                raise ValueError("Lower policy exceeded control budget")
-            # Read the arm and jaw after each short command. Contact is
-            # measured, never taken from a planned tick or from cube truth.
-            measured = q[self.section]
-            # Compare encoder feedback to the predicted servo response. The
-            # normalized drive setpoint includes a calibrated static bias.
-            r = self.last * self.scale + self.offset
-            a, b = r[1], r[1] + r[2]
-            basis = np.array([1, np.sin(b), np.cos(b) - 1, np.sin(a), np.cos(a) - 1])
-            expected = self.last + np.clip(motor.W["servo"] @ basis, -6, 6)
-            diff = abs(measured - expected)
-            gap = float(diff[:5].max())
-            rad = float(measured[5] * self.scale[-1] + self.offset[-1])
-            lag = gap > 2.6 or (self.axis[2] == 0 and gap > 0.85)
-            if self.axis[0] == 5 and self.axis[3] > 0 and diff[5] > 1.35:
-                lag = True
-            grip = None
-            if self.wrist_required():
-                if rad > 0.32:
-                    lag = True
-                else:
-                    grip = motor.check_grip(obs, self.m, self.hue)
-                    self.contact = 1
-            elif self.contact == 1 and self.axis[3] > 0 and rad > 0.30:
-                self.contact = 2
-            state = [*self.axis.tolist(), self.contact, self.clearance, int(lag)]
-            index, values = skill_q.select(state, self.path)
-            self.trace.append(
-                dict(
-                    tick=self.ticks,
-                    state=state,
-                    cmd=skill_q.NAMES[index],
-                    q=values.round(5).tolist(),
-                    error=round(gap, 4),
-                    jaw=round(rad, 4),
-                    grip=grip,
+    def step(self, measured):
+        # A frozen state stream must not build up a large displacement.
+        # Ignore the first encoder transition. Test exact repetition only
+        # while the remaining startup targets are changing.
+        if 2 <= self.ticks <= START_FRAMES:
+            if self.first_readback is None:
+                self.first_readback = measured[:5].copy()
+            self.changed |= not np.array_equal(measured[:5], self.first_readback)
+            if self.ticks == START_FRAMES and not self.changed:
+                raise ValueError(
+                    f"All five joint readings repeated after startup on the {('left', 'right')[self.arm]} arm. "
+                    "Check target/readback. "
+                    f"Last requested {self.last[:5].round(3).tolist()}, "
+                    f"readback {measured[:5].astype(float).round(3).tolist()} in normalized units."
                 )
+        if not self.queue:
+            # These are command phases. Only the evaluator can score a grasp.
+            if self.axis[3] == 0 and self.phase == 0:
+                self.phase = 1
+            elif self.phase == 1 and self.axis[3] > 0:
+                self.phase = 2
+            state = [*self.axis.tolist(), self.phase, self.clearance]
+            index, _ = skill_q.select(state, self.path)
+            if self.m["on"] and index == 5 and self.approach is None:
+                self.approach = (self.last.copy(), measured.copy())
+            self.trace.append(
+                dict(tick=self.ticks, state=state, cmd=skill_q.NAMES[index])
             )
             if index == 9:
-                if self.contact != 2 or self.axis[0] != 0 or gap > 3.0:
+                if self.phase != 2 or self.axis[0] != 0:
                     raise ValueError("Premature lower DONE")
                 return None
+            if index == 8:
+                raise ValueError("No motion chosen by the policy at " + str(state))
             goal = self.axis + skill_q.DELTA[index]
             if (goal < 0).any() or (goal >= skill_q.SHAPE[:4]).any():
                 raise ValueError("Lower motion outside workspace")
@@ -140,6 +137,4 @@ class Skill:
             self.axis = goal
         self.last = self.queue.popleft()
         self.ticks += 1
-        y = self.home.copy()
-        y[self.section] = self.last
-        return y
+        return self.last.copy()

@@ -1,7 +1,7 @@
 """Batched SO-101 wrist projection derived from the course URDF, in metres."""
 
 import numpy as np
-from RestoreKit import motor
+from ..RestoreKit import motor
 
 
 def project(xy, z, pitch, roll, arm, limits, dx=0.019):

@@ -5,10 +5,10 @@ from pathlib import Path
 
 import numpy as np
 
-from RestoreKit import rl_motor, motor
-from sort_polar import image_latents
-from sort_rgb import blocks, orientations
-from Lower.sort_geometry import project
+from ..RestoreKit import rl_motor, motor
+from ..sort_polar import image_latents
+from ..sort_rgb import blocks, orientations
+from .sort_geometry import project
 
 READOUT = Path(__file__).resolve().parents[1] / "Multitask.npz"
 
@@ -46,10 +46,10 @@ def estimate(front):
 
 
 class SortSkill(rl_motor.Skill):
-    """Use the same Q inputs, actions, feedback, grip checks and speed limits."""
+    """Use the same Q inputs, actions and speed limits."""
 
-    def __init__(self, move, home, limits, path, hue, tables):
-        super().__init__(move, home, limits, path, hue)
+    def __init__(self, move, home, limits, path, tables):
+        super().__init__(move, home, limits, path)
         if (self.arm, move["color"]) not in ((0, "G"), (1, "R")):
             raise ValueError("Expected left green, right red")
         self.clearance = 1
@@ -61,14 +61,16 @@ class SortSkill(rl_motor.Skill):
             self.wait[0] = -70
             self.wait[1:4] += [-36, 28, -10]
         self.heights = 1 - motor.smooth(np.linspace(0, 1, 25))
-        raw = q[1:26] * self.scale + self.offset
+        raw = motor.posture(q[1:26], self.arm)
         # The fixed finger would pass through the shoulder at short radius.
         radius = np.linalg.norm(
             self.src[:2] / 1000 - [0.0388353, 0.30 * (1 - self.arm)]
         )
         if radius < 0.124 and abs(raw[-1, 4]) < np.deg2rad(66):
             equivalent = raw[:, 4] + np.pi / 2
-            units = (equivalent - self.offset[4]) / self.scale[4]
+            rotated = raw.copy()
+            rotated[:, 4] = equivalent
+            units = motor.command(rotated, self.arm)[:, 4]
             if (units > self.bounds[0][4] + 0.2).all() and (
                 units < self.bounds[1][4] - 0.2
             ).all():
@@ -107,31 +109,9 @@ class SortSkill(rl_motor.Skill):
             self.arm,
         )
         self.target = motor.command(goal, self.arm)[:, :5]
-        self.open = (0.68 - self.offset[5]) / self.scale[5]
-        self.closed = (0.045 - self.offset[5]) / self.scale[5]
-
-    slow_bus = False
-
-    def interpolate(self, index, goal):
-        # When calls are slow, preserve the physical duration of short
-        # displacements. Never drop a Q decision or increase the joint cap.
-        if not self.slow_bus:
-            return super().interpolate(index, goal)
-        if index == 8:
-            return [self.last.copy()] * 3
-        if index not in (2, 3, 4, 5):
-            return super().interpolate(index, goal)
-        alpha = np.arange(1, 6)[:, None] / 5
-        segment = self.joint_map(self.axis + alpha * (goal - self.axis))
-        rows = []
-        prev = self.last
-        for row in segment:
-            steps = max(
-                1, int(np.ceil(np.max(abs(row - prev) / [3.5, 6, 6, 3.5, 3, 5])))
-            )
-            rows.extend(prev + (row - prev) * (j / steps) for j in range(1, steps + 1))
-            prev = row
-        return rows
+        jaw = goal[:2].copy()
+        jaw[:, 5] = [0.68, 0.045]
+        self.open, self.closed = motor.command(jaw, self.arm)[:, 5]
 
     def vertical(self, poses, z):
         return np.stack(
@@ -143,7 +123,7 @@ class SortSkill(rl_motor.Skill):
         src = self.vertical(self.source, z)
         dst = self.vertical(self.target, z)
         # A diagonal cube contacts both fingers earlier. Leave clearance
-        # at half-close without changing either endpoint or the grip test.
+        # at half-close without changing either endpoint.
         aperture = jaw + 0.08 * 4 * jaw * (1 - jaw)
         aim = np.c_[
             src + (dst - src) * u[:, None],
@@ -158,7 +138,7 @@ class SortSkill(rl_motor.Skill):
             cmd += (self.wait - self.h) * (u * (1 - a))[:, None]
         bounded = np.clip(cmd, *self.bounds)
         if not np.isfinite(cmd).all() or np.max(abs(bounded - cmd)) > 6:
-            raise ValueError("Sort joint target exceeds calibrated range")
+            raise ValueError("Sort joint target exceeds native position range")
         if np.any((np.max(abs(bounded - cmd), 1) > 1) & (z < 0.16) & (deploy > 0.98)):
             raise ValueError("Sort contact pose outside limits")
         return bounded
