@@ -40,7 +40,20 @@ def grasp_input(front, colors):
 
 
 def scales_to_bounds(scales, sides):
-    from joint_units import SINGLE_LIMITS_DEG
+    # The lab console can load the policy without exposing scripts/joint_units.py.
+    # Prefer the active console's bounds and otherwise use the course v2 table.
+    try:
+        from joint_units import SINGLE_LIMITS_DEG
+    except ModuleNotFoundError as exc:
+        if exc.name != "joint_units":
+            raise
+        SINGLE_LIMITS_DEG = getattr(
+            sys.modules.get("policy_adapter"), "SINGLE_LIMITS_DEG",
+            [[-110, 110], [-100, 100], [-97, 97], [-95, 95], [-158, 163], [-10, 100]],
+        )
+    deg = np.asarray(SINGLE_LIMITS_DEG, dtype=float)
+    if deg.shape != (6, 2) or not np.isfinite(deg).all() or (deg[:, 0] >= deg[:, 1]).any():
+        raise ValueError("Invalid console joint limits")
 
     limits = []
     for side in sides:
@@ -52,7 +65,7 @@ def scales_to_bounds(scales, sides):
             or not np.isclose(v[5], 1)
         ):
             raise ValueError("Invalid joint calibration")
-        lo, hi = SINGLE_LIMITS_DEG.T / v
+        lo, hi = deg.T / v
         limits.append(
             (np.maximum(lo + 0.0001, [-100] * 5 + [0]), np.minimum(hi - 0.0001, 100))
         )
