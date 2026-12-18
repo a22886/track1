@@ -52,12 +52,18 @@ def distance(h, h0):
     return abs((h.astype(np.int16) - int(h0) + 90) % 180 - 90)
 
 
-def parts(rgb, required=None):
+def parts(rgb, required=None, *, pale=False):
+    if pale:
+        rgb = cv2.medianBlur(rgb, 5)
     h, s, v = cv2.split(hsv_image(rgb))
     # In bright recordings the green paint can be pale while the tabletop
     # is nearly white. Require actual green chroma before collecting it.
     pale_green = (h >= 45) & (h <= 77) & (s > 45) & (v >= 180)
     valid = ((s > 68) | pale_green) & (v > 45)
+    if pale:
+        # The same paint can drop below the bright-pixel cutoff in shade.
+        # Keep the hue, chroma, uniqueness and projected shape tests.
+        valid |= (h >= 45) & (h <= 77) & (s > 39) & (v > 55)
     valid[:62] = False
     valid[375:] = False
     if required is not None:
@@ -226,6 +232,53 @@ def fit_column(f, keys):
             round(score, 3),
         ]
     return out
+
+
+def green_outline(rgb, part):
+    """Fit only visible paint when a differently colored patch hides an edge."""
+    mask, center, area, hue = part
+    if area < 700:
+        return part
+    off = np.rint(center).astype(int) - 64
+    x, y = off
+    if x < 0 or y < 0 or x + 128 > 640 or y + 128 > 480:
+        return part
+    roi = np.s_[y : y + 128, x : x + 128]
+    h, s, v = cv2.split(cv2.cvtColor(rgb[roi], cv2.COLOR_RGB2HSV))
+    # Exclude orange foreground from the fit, never count it as green evidence.
+    hidden = ((h >= 9) & (h <= 25) & (s > 110) & (v > 95)).astype("uint8")
+    hidden = cv2.morphologyEx(hidden, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+    # Ignore the bleed at the edge of a compressed image. Include small
+    # separated paint fragments on the other side of the occlusion.
+    hidden = cv2.dilate(hidden, np.ones((5, 5), np.uint8))
+    gh, gs, gv = cv2.split(hsv_image(cv2.medianBlur(rgb, 5))[roi])
+    candidate = ((gh >= 45) & (gh <= 77) & (gs > 36) & (gv > 55)).astype("uint8")
+    candidate = cv2.morphologyEx(candidate, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+    seen = (mask[roi] | candidate) & (1 - hidden)
+    if cv2.countNonZero(cv2.dilate(seen, np.ones((11, 11), np.uint8)) & hidden) < 70:
+        return part
+    xy = inverse(center, BLOCK_MM / 2)
+    best = 0.0
+    for poly in polygon(xy, 0, np.arange(-45, 45, 3)):
+        patch = np.zeros((88, 88), np.uint8)
+        cv2.fillConvexPoly(patch, shape(poly, off + 20), 1, shift=2)
+        overlap = cv2.matchTemplate(seen, patch, cv2.TM_CCORR)
+        covered = cv2.matchTemplate(hidden, patch, cv2.TM_CCORR)
+        size = cv2.countNonZero(patch)
+        score = 2 * overlap / (cv2.countNonZero(seen) + size - covered)
+        _, val, _, (i, j) = cv2.minMaxLoc(score)
+        if val > best and overlap[j, i] >= 0.39 * size and covered[j, i] >= 0.08 * size:
+            best = val
+            fill = np.zeros_like(hidden)
+            fill[j : j + 88, i : i + 88] = patch
+    if best < 0.87:
+        return part
+    result = mask.copy()
+    result[roi] |= fill & (hidden | seen)
+    uv = np.array(cv2.mean(cv2.findNonZero(result))[:2])
+    if np.linalg.norm(uv - center) > 16:
+        return part
+    return result, uv, cv2.countNonZero(result), hue
 
 
 def column_inputs(f, order):

@@ -4,7 +4,7 @@ from collections import deque
 
 import numpy as np
 
-from . import motor, skill_q
+from . import motor
 from .photo import wrap
 from .feedback import Feedback
 from ..layout import BLOCK_MM
@@ -111,6 +111,8 @@ class Skill:
         return rows
 
     def step(self, measured, images):
+        from . import skill_q
+
         guard = self.guard
         guard.observe(measured)
         if self.ticks >= START_FRAMES and not guard.started:

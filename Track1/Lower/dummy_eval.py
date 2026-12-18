@@ -46,13 +46,39 @@ PROMPTS.update({t: t for t in tuple(PROMPTS.values())})
 
 def grasp_input(front, colors):
     parts = photo.parts(front, required=colors)
-    if not set(colors).issubset(parts):
-        raise ValueError(
-            "Missing block(s): " + ", ".join(sorted(set(colors) - set(parts)))
-        )
-    poses = {k: photo.fit_column(parts, [k])[k] for k in colors}
+    poses = {}
+    for k in colors:
+        if k in parts:
+            try:
+                poses[k] = photo.fit_column(parts, [k])[k]
+                continue
+            except ValueError:
+                if k != "G":
+                    raise
+        if k != "G":
+            raise ValueError("Missing block: " + k)
+        retry = photo.parts(front, required="G", pale=True)
+        if k not in retry:
+            raise ValueError("Missing green block")
+        if k in parts and np.linalg.norm(parts[k][1] - retry[k][1]) > 30:
+            raise ValueError("Ambiguous green block")
+        parts[k] = photo.green_outline(front, retry[k])
+        poses[k] = photo.fit_column(parts, [k])[k]
     photo.refine(parts, [[k] for k in colors], poses)
     return poses, parts
+
+
+def sort_poses(front, parts):
+    # Under a color cast the unbalanced RGB threshold can miss a face the
+    # white-balanced detector already verified. Reuse its measured contours.
+    keep = (parts["R"][0] | parts["G"][0]).astype(bool)
+    try:
+        return estimate(np.where(keep[:, :, None], front, np.uint8(0)))
+    except _sort.MissingCube:
+        labels = np.zeros_like(front)
+        labels[:, :, 0] = parts["R"][0] * 255
+        labels[:, :, 1] = parts["G"][0] * 255
+        return estimate(labels)
 
 
 @dataclass
@@ -126,8 +152,7 @@ class DummyPolicy:
             return
         # The Sort regressor has its own RGB red test, which can accept orange.
         # Only pass pixels from the already verified red and green contours.
-        keep = (parts["R"][0] | parts["G"][0]).astype(bool)
-        tables = estimate(np.where(keep[:, :, None], front, np.uint8(0)))
+        tables = sort_poses(front, parts)
         self.tables = tables
         for color, arm, xy in ORDER:
             src = poses[color][:4]
@@ -196,15 +221,17 @@ class DummyPolicy:
             np.linalg.norm(np.subtract(src[:2], sk.src[:2])),
             np.linalg.norm(np.subtract(dst[:2], sk.dst[:2])),
         )
-        if delta < 2.0:
+        if delta < 2.0 or delta > 15.0:
             return
         move = dict(sk.m, src=src, dst=dst)
         if self.dual:
             # Only the current arm is eligible to move. Keep the other arm's
             # target and the learned wrist orientation.
             if self.active == 0:
-                mask = (parts["R"][0] | parts["G"][0]).astype(bool)
-                tables = estimate(np.where(mask[:, :, None], pic, np.uint8(0)))
+                try:
+                    tables = sort_poses(pic, parts)
+                except _sort.MissingCube:
+                    return
             else:
                 tables = self.tables
             updated = SortSkill(move, sk.home, self.units.limits, MODEL, tables)

@@ -7,9 +7,9 @@ import numpy as np
 
 from ..RestoreKit import rl_motor, motor
 from ..sort_polar import image_latents
-from ..sort_rgb import blocks, orientations
+from ..sort_rgb import MissingCube as MissingCube, blocks, orientations
 from .sort_geometry import project
-from ..layout import LEFT_BASE_Y_MM, PAN_X_MM, SORT_GOALS, pan_origin
+from ..layout import LEFT_BASE_Y_MM, PAN_X_MM, SORT_GOALS as SORT_GOALS, pan_origin
 
 READOUT = Path(__file__).resolve().parents[1] / "Multitask.npz"
 
