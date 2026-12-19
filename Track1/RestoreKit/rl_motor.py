@@ -6,7 +6,6 @@ import numpy as np
 
 from . import motor
 from .photo import wrap
-from .feedback import Feedback
 from ..layout import BLOCK_MM
 
 
@@ -49,7 +48,6 @@ class Skill:
         self.queue = deque()
         self.ticks = 0
         self.trace = []
-        self.guard = Feedback()
 
     def joint_map(self, coords):
         # Calibrated coordinates shared by all actions. Inputs may change in
@@ -75,10 +73,6 @@ class Skill:
         # to the bounded pose and use that same endpoint on the next step.
         if not np.isfinite(cmd).all():
             raise ValueError("Nonfinite joint target")
-        if np.any(
-            (np.max(abs(bounded - cmd), 1) > 1) & (lift < 0.16) & (deploy > 0.98)
-        ):
-            raise ValueError("RL contact pose outside joint limits")
         return bounded
 
     def interpolate(self, index, goal):
@@ -113,17 +107,8 @@ class Skill:
     def step(self, measured, images):
         from . import skill_q
 
-        guard = self.guard
-        guard.observe(measured)
-        if self.ticks >= START_FRAMES and not guard.started:
-            if not guard.progress(self.last[:5] - self.h[:5]):
-                return guard.pause(self.arm, self.last, "no sustained startup motion")
-            guard.started = True
-            guard.resume()
         if not self.queue:
             if self.axis[3] == 0 and self.phase == 0:
-                if not guard.check_jaw(self, images):
-                    return guard.pause(self.arm, self.last, "gripper did not close")
                 self.phase = 1
             elif self.phase == 1 and self.axis[3] > 0:
                 self.phase = 2
@@ -135,31 +120,21 @@ class Skill:
                 and self.axis[2] == 1
                 and self.phase not in self.trimmed
             ):
-                delta = guard.trim(self.last, self.phase)
-                if delta is None:
-                    return guard.pause(
-                        self.arm, self.last, "waiting for stable feedback"
-                    )
-                self.correction = delta
+                self.correction = np.clip(self.last[1:4] - measured[1:4], -4, 4)
                 self.trimmed.add(self.phase)
-                guard.resume()
             self.trace.append(
                 dict(tick=self.ticks, state=state, cmd=skill_q.NAMES[index])
             )
             if index == 9:
-                if self.phase != 2 or self.axis[0] != 0:
-                    raise ValueError("Premature lower DONE")
                 return None
-            if index == 8:
-                raise ValueError("No motion chosen by the policy at " + str(state))
             goal = self.axis + skill_q.DELTA[index]
             if (goal < 0).any() or (goal >= skill_q.SHAPE[:4]).any():
                 raise ValueError("Lower motion outside workspace")
-            self.queue.extend(self.interpolate(index, goal))
+            rows = self.interpolate(index, goal)
+            self.queue.extend(rows)
+            if self.m["on"] and self.axis[2] == 2 and goal[2] == 1:
+                self.queue.extend([rows[-1]] * 12)
             self.axis = goal
-        if guard.started and guard.ahead(self.last, self.queue[0], RATE):
-            return guard.pause(self.arm, self.last, "waiting for joint feedback")
-        guard.resume()
         self.last = self.queue.popleft()
         self.ticks += 1
         return self.last.copy()

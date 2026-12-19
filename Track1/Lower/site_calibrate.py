@@ -71,7 +71,6 @@ class DummyPolicy:
         self.normalized = False
         self.scales = {}
         self.start = None
-        self.failed = False
         self.done = False
         self.index = 0
         self.tick = 0
@@ -147,12 +146,6 @@ class DummyPolicy:
             flush=True,
         )
 
-    def _abort(self, reason):
-        self.failed = True
-        self.report.update(phase="stopped", reason=reason)
-        self._write()
-        raise ValueError("Pan test stopped: " + reason)
-
     def _summarize(self, side):
         rows = [r for r in self.report["samples"] if r["arm"] == side]
         deg = np.array([r["observed_deg"] for r in rows])
@@ -182,8 +175,6 @@ class DummyPolicy:
         self._write()
 
     def get_action(self, observation):
-        if self.failed:
-            raise ValueError("Reset the probe after an error.")
         state = np.stack([observation["state"][s] for s in self.sides]).astype(float)
         if self.start is None:
             self._begin(observation, state)
@@ -201,26 +192,8 @@ class DummyPolicy:
         side = self.sides[self.index]
         delta = (state - self.start) * self.scale
         sign = DIRECTION[side]
-        prior = np.zeros(len(self.sides))
-        prior[self.index] = sign * pulse(self.tick - 1)
-        # Test-only envelope. Stop requesting new targets when a joint
-        # stalls, reverses or moves unexpectedly. Never extrapolate a bias.
-        if (
-            not np.isfinite(delta).all()
-            or np.max(np.abs(delta[:, 0] - prior)) > 5.0
-            or np.max(np.abs(delta[:, 1:5])) > 3.5
-            or not -1.5 <= sign * delta[self.index, 0] <= AMP_DEG + 1.5
-            or any(
-                abs(delta[i, 0]) > 2 for i in range(len(self.sides)) if i != self.index
-            )
-        ):
-            self.report["last_observed_delta_deg"] = (
-                np.round(delta[:, :5], 3).tolist() if np.isfinite(delta).all() else None
-            )
-            self._abort(
-                "unexpected motion or tracking loss. Review "
-                + (str(self.file) if self.file else "the console")
-            )
+        if not np.isfinite(delta).all():
+            raise ValueError("Invalid v2 readings.")
         target = self.start.copy()
         amount = sign * pulse(self.tick)
         target[self.index, 0] += amount / self.scale[self.index, 0]

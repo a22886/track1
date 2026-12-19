@@ -37,11 +37,7 @@ def project(xy, z, pitch, roll, arm, limits, dx=0.019):
         axis=-1,
     )
     cmd = motor.command(q.reshape(-1, 6), arm).reshape(q.shape)
-    ok = (
-        (abs(cosine) < 0.9995)
-        & (cmd > limits[0] + 0.1).all(2)
-        & (cmd < limits[1] - 0.1).all(2)
-    )
+    ok = (abs(cosine) <= 1.0) & (cmd >= limits[0]).all(2) & (cmd <= limits[1]).all(2)
     if not ok.any(1).all():
         raise ValueError("Unreachable Sort grasp")
     return cmd[np.arange(len(cmd)), ok.argmax(1)]

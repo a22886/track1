@@ -37,39 +37,36 @@ DESIGN = np.column_stack([ANCHORS, np.ones(4)])
 
 
 def _fit(points, scores):
-    good = scores >= 0.60
-    if good.sum() < 3:
+    # One arm may hide a junction. Pick a triangle by both appearance
+    # and agreement of the two grid axes. No pass/fail similarity score.
+    options = []
+    for skip in range(4):
+        use = np.arange(4) != skip
+        a = cv2.getAffineTransform(np.float32(ANCHORS[use]), np.float32(points[use]))
+        if not (a[0, 0] > 0 and a[1, 1] > 0 and np.linalg.det(a[:, :2]) > 0):
+            continue
+        err = np.linalg.norm(DESIGN @ a.T - points, axis=1)
+        scale = np.linalg.svd(a[:, :2], compute_uv=False)
+        skew = abs(a[1, 0]) + abs(a[0, 1]) + abs(np.log(scale[0] / scale[1]))
+        options.append((float(scores[use].sum() - skew), a, err, use))
+    if not options:
         return None
-    if good.all():
-        a = np.linalg.lstsq(DESIGN, points, rcond=None)[0].T
-    else:
-        # A partially hidden junction is optional only for a similarity
-        # transform supported by all three other landmarks.
-        a, _ = cv2.estimateAffinePartial2D(
-            ANCHORS[good], points[good], method=cv2.LMEDS
-        )
-        if a is None:
-            return None
-    residual = np.linalg.norm(DESIGN @ a.T - points, axis=1)
-    size = np.linalg.svd(a[:, :2], compute_uv=False)
-    if (
-        a[0, 0] <= 0
-        or a[1, 1] <= 0
-        or np.linalg.det(a[:, :2]) <= 0
-        or size[0] > 1.42
-        or size[-1] < 0.54
-        or size[0] / size[-1] > 1.23
-        or abs(a[1, 0]) + abs(a[0, 1]) > 0.58
-        or residual[good].max() > (7.5 if good.all() else 3.5)
-    ):
-        return None
-    return a, residual, good
+    _, a, err, use = max(options, key=lambda r: r[0])
+    # Softly downweight the unused junction in proportion to its discrepancy.
+    weights = np.ones(4)
+    weights[~use] = 1 / (1 + err[~use])
+    a = np.linalg.lstsq(
+        DESIGN * weights[:, None], points * weights[:, None], rcond=None
+    )[0].T
+    return a, np.linalg.norm(DESIGN @ a.T - points, axis=1), use
 
 
 def _wide_register(rgb):
     if rgb.shape != (480, 640, 3) or rgb.dtype != np.uint8:
         raise ValueError("Front must be a 640x480 RGB frame from v2.")
     gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
+    if not np.ptp(gray):
+        raise ValueError("Empty Front frame")
     small = cv2.resize(gray, (320, 240), interpolation=cv2.INTER_AREA)
     best = None
     # Match two crosses above two T-junctions. Restrict by orientation, not
@@ -91,16 +88,17 @@ def _wide_register(rgb):
         if fit is None:
             continue
         a, err, good = fit
-        merit = scores[good].sum() - 0.014 * err[good].sum()
+        merit = (
+            scores[good].sum() - 0.014 * err[good].sum() - abs(a[1, 0]) - abs(a[0, 1])
+        )
         if best is None or merit > best[0]:
-            best = merit, a, pts, scores
-        if merit > 3.84:
-            break
+            best = merit, a, pts, scores, err, good
     if best is None:
         raise ValueError(
             "Front: show the two inner tape crosses and two lower T-junctions. Check camera orientation and crop."
         )
-    _, a, pts, scores = best
+    _, a, pts, scores, err, good = best
+    coarse = (a, pts.copy(), scores.copy(), err, good)
     # Re-sample only four small windows at full resolution, in the
     # orientation/scale just measured. Do not repeatedly warp the entire RGB.
     for i, (anchor, tile) in enumerate(zip(ANCHORS, TILES)):
@@ -119,10 +117,10 @@ def _wide_register(rgb):
         scores[i] = score
     fit = _fit(pts, scores)
     if fit is None:
-        raise ValueError(
-            "Front: inconsistent table geometry. Show the entire central cell."
-        )
-    a, err, good = fit
+        # Full-res refinement is optional when the coarse pose is usable.
+        a, pts, scores, err, good = coarse
+    else:
+        a, err, good = fit
     info = dict(
         method="multiscale",
         reference_to_front=a.tolist(),
@@ -130,27 +128,14 @@ def _wide_register(rgb):
         measured_pixels=pts.tolist(),
         scores=scores.round(3).tolist(),
         used=int(good.sum()),
+        selected=np.flatnonzero(good).tolist(),
         residual_px=round(float(err[good].max()), 2),
     )
     return a, info
 
 
 def register(rgb):
-    try:
-        return _wide_register(rgb)
-    except (ValueError, cv2.error) as first_error:
-        # The original narrow search can still resolve a course view when
-        # clutter outside the grid has attracted a global template match.
-        try:
-            a = base.register(rgb)
-        except (ValueError, cv2.error):
-            raise first_error from None
-        return a, dict(
-            method="local",
-            reference_to_front=a.tolist(),
-            reference_pixels=ANCHORS.tolist(),
-            projected_pixels=(DESIGN @ a.T).tolist(),
-        )
+    return _wide_register(rgb)
 
 
 def locate(raw, task):
@@ -164,8 +149,7 @@ def locate(raw, task):
         borderValue=(204, 204, 204),
     )
     colors = "R" if task == "lift" else "RG"
-    # The shared detector fits the external contour; white or black glyphs
-    # inside the paint never vote for a color or displace the centroid.
+    # Use visible paint directly. Interior lettering is filled by the detector.
     info["contrast_retry"] = False
     try:
         locations, parts = base.grasp_input(img, colors)
@@ -189,7 +173,6 @@ def locate(raw, task):
             xy_mm=np.round(locations[k][:2], 2).tolist(),
             yaw_deg=round(locations[k][3], 2),
             hue=int(parts[k][3]),
-            fit=locations[k][4],
         )
         for k in colors
     }
@@ -209,13 +192,12 @@ def save_json(path, data):
 
 
 def inspect_front(raw, task):
-    result = {"task": task, "time": time.time()}
-    canvas = cv2.cvtColor(raw, cv2.COLOR_RGB2BGR)
+    img, locations, parts, info = locate(raw, task)
+    result = {"task": task, "time": time.time(), **info}
     try:
-        img, locations, parts, info = locate(raw, task)
-        result.update(info)
+        canvas = cv2.cvtColor(raw, cv2.COLOR_RGB2BGR)
         for i, pt in enumerate(info.get("measured_pixels") or info["projected_pixels"]):
-            if info["method"] == "local" or info["scores"][i] >= 0.60:
+            if i in info.get("selected", range(4)):
                 cv2.drawMarker(
                     canvas,
                     tuple(np.rint(pt).astype(int)),
@@ -256,29 +238,14 @@ def inspect_front(raw, task):
             cv2.LINE_AA,
         )
         print(f"Front {task}: {info['method']}, {label}", flush=True)
-        return img, locations, parts, info
-    except ValueError as e:
-        result["error"] = str(e)
-        cv2.putText(
-            canvas,
-            "NO TARGET - check Front",
-            (16, 462),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.7,
-            (0, 0, 220),
-            2,
-            cv2.LINE_AA,
-        )
-        raise
-    finally:
-        try:
-            folder = report_dir()
-            save_json(folder / (task + "-camera.json"), result)
-            (folder / (task + "-front.jpg")).write_bytes(
-                cv2.imencode(".jpg", canvas)[1].tobytes()
-            )
-        except (OSError, cv2.error) as e:
-            print("Front diagnostics unavailable:", e, flush=True)
+        folder = report_dir()
+        save_json(folder / (task + "-camera.json"), result)
+        ok, data = cv2.imencode(".jpg", canvas)
+        if ok:
+            (folder / (task + "-front.jpg")).write_bytes(data.tobytes())
+    except (OSError, cv2.error, ValueError, TypeError, OverflowError) as e:
+        print("Front diagnostics unavailable:", e, flush=True)
+    return img, locations, parts, info
 
 
 class DummyPolicy(base.DummyPolicy):

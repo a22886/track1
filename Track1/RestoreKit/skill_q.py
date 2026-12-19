@@ -1,4 +1,4 @@
-"""Learned, unmasked relative-motion policy. Compatible with a NumPy-only console."""
+"""Learned relative-motion policy. Compatible with a NumPy-only console."""
 
 from functools import lru_cache
 from pathlib import Path
@@ -54,4 +54,9 @@ def select(state, path):
     values = predict(w, np.asarray(state, dtype=int)[None])[0]
     if not np.isfinite(values).all():
         raise ValueError("Invalid lower Q output")
-    return int(values.argmax()), values
+    # HOLD leaves the discrete input unchanged forever. Select the
+    # highest-valued action which actually advances the state, or DONE.
+    xyz = np.asarray(state[:4]) + DELTA
+    valid = ((xyz >= 0) & (xyz < SHAPE[:4])).all(axis=1)
+    valid[NAMES.index("HOLD")] = False
+    return int(np.argmax(np.where(valid, values, -np.inf))), values

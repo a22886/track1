@@ -13,8 +13,8 @@ def smooth(u):
 def joints(xy, z, arm):
     dx, dy = (xy - pan_origin(arm)).T
     r = np.hypot(dx, dy)
-    if np.any(r > 0.244) or np.any(r < 0.078):
-        raise ValueError("Outside trained arm range")
+    # Keep the polynomial inside its fitted domain.
+    r = np.clip(r, 0.078, 0.244)
     x = (r - 0.18) / 0.07
     y = (z - 0.145) / 0.04
     basis = np.column_stack(

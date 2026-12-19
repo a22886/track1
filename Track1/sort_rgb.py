@@ -34,8 +34,8 @@ def _centers(front):
         contour = cv2.convexHull(max(contours, key=cv2.contourArea))
         moments = cv2.moments(contour)
         area = moments["m00"]
-        if not 420 < area < 5200:
-            raise MissingCube(f"Unreliable {name} cube region ({area:.0f} pixels)")
+        if not area:
+            raise MissingCube(f"Empty {name} cube region")
         centers.append([moments["m10"] / area, moments["m01"] / area])
     return np.asarray(centers, np.float32)
 

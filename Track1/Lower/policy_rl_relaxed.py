@@ -43,6 +43,7 @@ class DummyPolicy:
         self.normalized = False
         self.scales = {}
         self.task = None
+        self.prepared = False
         self.skills = []
         self.active = 0
         self.last = None
@@ -79,8 +80,10 @@ class DummyPolicy:
         self.skills = geometry.skills
 
     def get_actions(self, observation):
-        if self.task is None:
+        if not self.prepared:
+            self.skills = []
             self._prepare(observation)
+            self.prepared = True
         while self.active < len(self.skills):
             sk = self.skills[self.active]
             a = sk.axis
@@ -101,8 +104,6 @@ class DummyPolicy:
             if qnet.NAMES[index] == "DONE":
                 self.active += 1
                 continue
-            if qnet.NAMES[index] == "HOLD":
-                return self.units.encode(self.last)
             goal = a + qnet.DELTA[index]
             if self.task == "stack" and a[2] == 1 and goal[2] == 0:
                 # One bounded position correction at each fixed approach.

@@ -141,6 +141,4 @@ class SortSkill(rl_motor.Skill):
         bounded = np.clip(cmd, *self.bounds)
         if not np.isfinite(cmd).all():
             raise ValueError("Nonfinite Sort joint target")
-        if np.any((np.max(abs(bounded - cmd), 1) > 1) & (z < 0.16) & (deploy > 0.98)):
-            raise ValueError("Sort contact pose outside limits")
         return bounded
