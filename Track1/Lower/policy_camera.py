@@ -66,7 +66,7 @@ def _fit(points, scores):
     return a, residual, good
 
 
-def register(rgb):
+def _wide_register(rgb):
     if rgb.shape != (480, 640, 3) or rgb.dtype != np.uint8:
         raise ValueError("Front must be a 640x480 RGB frame from v2.")
     gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
@@ -124,6 +124,7 @@ def register(rgb):
         )
     a, err, good = fit
     info = dict(
+        method="multiscale",
         reference_to_front=a.tolist(),
         reference_pixels=ANCHORS.tolist(),
         measured_pixels=pts.tolist(),
@@ -132,6 +133,24 @@ def register(rgb):
         residual_px=round(float(err[good].max()), 2),
     )
     return a, info
+
+
+def register(rgb):
+    try:
+        return _wide_register(rgb)
+    except (ValueError, cv2.error) as first_error:
+        # The original narrow search can still resolve a course view when
+        # clutter outside the grid has attracted a global template match.
+        try:
+            a = base.register(rgb)
+        except (ValueError, cv2.error):
+            raise first_error from None
+        return a, dict(
+            method="local",
+            reference_to_front=a.tolist(),
+            reference_pixels=ANCHORS.tolist(),
+            projected_pixels=(DESIGN @ a.T).tolist(),
+        )
 
 
 def locate(raw, task):
@@ -156,10 +175,11 @@ def locate(raw, task):
         hsv = base.hsv_image(cv2.medianBlur(img, 3))
         sat, val = hsv[:, :, 1], hsv[:, :, 2]
         light = np.percentile(val[::6, ::6], 60)
-        if light < 185:
-            raise
         sat[(val < 0.56 * light) & (sat < 116)] = 0
         sat[:] = np.minimum(255, sat.astype(float) * 1.25)
+        val[:] = np.minimum(
+            255, val.astype(float) * np.clip(185 / max(1, light), 1, 1.6)
+        )
         img = cv2.cvtColor(hsv, cv2.COLOR_HSV2RGB)
         locations, parts = base.grasp_input(img, colors)
         info["contrast_retry"] = True
@@ -194,13 +214,15 @@ def inspect_front(raw, task):
     try:
         img, locations, parts, info = locate(raw, task)
         result.update(info)
-        for pt, score in zip(info["measured_pixels"], info["scores"]):
-            if score >= 0.60:
+        for i, pt in enumerate(info.get("measured_pixels") or info["projected_pixels"]):
+            if info["method"] == "local" or info["scores"][i] >= 0.60:
                 cv2.drawMarker(
                     canvas,
                     tuple(np.rint(pt).astype(int)),
                     (0, 218, 255),
-                    cv2.MARKER_CROSS,
+                    cv2.MARKER_DIAMOND
+                    if info["method"] == "local"
+                    else cv2.MARKER_CROSS,
                     22,
                     2,
                     cv2.LINE_AA,
@@ -233,7 +255,7 @@ def inspect_front(raw, task):
             1,
             cv2.LINE_AA,
         )
-        print(f"Front {task}: {info['used']} landmarks, {label}", flush=True)
+        print(f"Front {task}: {info['method']}, {label}", flush=True)
         return img, locations, parts, info
     except ValueError as e:
         result["error"] = str(e)

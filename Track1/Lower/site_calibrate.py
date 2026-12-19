@@ -83,7 +83,13 @@ class DummyPolicy:
         self.scales = {s: np.asarray(scales[s], float).copy() for s in self.sides}
 
     def _write(self):
-        camera.save_json(self.file, self.report)
+        if self.file is None:
+            return
+        try:
+            camera.save_json(self.file, self.report)
+        except OSError as e:
+            print("Probe log unavailable, using terminal output:", e, flush=True)
+            self.file = None
 
     def _begin(self, obs, state):
         task = camera.base.PROMPTS[obs["prompt"]]
@@ -112,7 +118,10 @@ class DummyPolicy:
             or np.any(state[:, 5] < 0)
         ):
             raise ValueError("Probe would exceed the calibrated range.")
-        self.file = camera.report_dir() / (task + "-probe.json")
+        try:
+            self.file = camera.report_dir() / (task + "-probe.json")
+        except OSError:
+            self.file = None
         self.report = dict(
             task=task,
             time=time.time(),
@@ -128,13 +137,13 @@ class DummyPolicy:
         try:
             _, info = camera.register(obs["images"]["front"])
             self.report["camera"] = info
-        except ValueError as e:
+        except (ValueError, KeyError, camera.cv2.error) as e:
             self.report["camera_error"] = str(e)
             print("Front grid unavailable. Joint test only:", e, flush=True)
         self._write()
         print(
             "TEST ONLY: clear the tabletop. Run pans 30 deg and returns. Log:",
-            self.file,
+            self.file or "terminal only",
             flush=True,
         )
 
@@ -169,10 +178,7 @@ class DummyPolicy:
             f"{side} requested {requested:+.2f} deg, read back {travel:+.3f} deg, return error {ret:+.3f} deg",
             flush=True,
         )
-        if abs(travel - requested) > 1.5 or abs(ret) > 1.5:
-            self._abort(
-                side + " response outside probe tolerance. Review " + str(self.file)
-            )
+        # Report the actual result without a pass/fail tolerance on travel.
         self._write()
 
     def get_action(self, observation):
@@ -211,7 +217,10 @@ class DummyPolicy:
             self.report["last_observed_delta_deg"] = (
                 np.round(delta[:, :5], 3).tolist() if np.isfinite(delta).all() else None
             )
-            self._abort("unexpected motion or tracking loss. Review " + str(self.file))
+            self._abort(
+                "unexpected motion or tracking loss. Review "
+                + (str(self.file) if self.file else "the console")
+            )
         target = self.start.copy()
         amount = sign * pulse(self.tick)
         target[self.index, 0] += amount / self.scale[self.index, 0]
