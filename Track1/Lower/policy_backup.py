@@ -1,6 +1,6 @@
 """Standalone supervised waypoint policy for the TA v2 Normalized adapter.
 
-Uses the sibling camera registration, bundled weights, and the v2 adapter.
+Use v2 Align views, Match lighting and Normalized. Input is already aligned.
 """
 
 from dataclasses import dataclass
@@ -41,10 +41,6 @@ def vision_weights():
         return dict(f)
 
 
-def vector(uv):
-    return (np.asarray(uv, np.float32) - [327.46, 260.84]) / [72.0, 65.0]
-
-
 def network(x, name, aux=None, params=None):
     p = vision_weights() if params is None else params
     x = np.ascontiguousarray(x, dtype="f")
@@ -76,7 +72,6 @@ with np.load(KIT / "weights.npz", allow_pickle=False) as d:
     W = dict(d)
 Y0, X0, S, K, D = W["front"]
 F = 570.2
-CENTER = np.array([327.46, 260.84])
 MAT = np.array([[-D, 1.0], [1.0, D]]) / np.hypot(1, D)
 ORIGIN = np.array([X0, Y0])
 CLASSES = {"R": 0, "O": 15, "Y": 27, "G": 62, "C": 91, "B": 115, "P": 144, "M": 164}
@@ -86,16 +81,14 @@ def wrap(y):
     return (y + 45) % 90 - 45
 
 
-def project(xy, z):
-    a = (np.asarray(xy) - ORIGIN) @ MAT / (F / S - np.asarray(z)[..., None])
-    p = a.copy()
-    for _ in range(8):
-        p = a / (1 + K * (p * p).sum(-1, keepdims=True))
-    return CENTER + p * F
+def ray(uv, task):
+    # Intrinsic coefficients were fitted once on the training split.
+    k = W["ray_" + task]
+    return np.asarray(uv, dtype=float) @ k[:, :2].T + k[:, 2]
 
 
-def inverse(uv, z):
-    a = (np.asarray(uv) - CENTER) / F
+def inverse(uv, z, task):
+    a = ray(uv, task)
     return ORIGIN + ((a * (1 + K * np.sum(a * a, axis=-1, keepdims=True))) @ MAT) * (
         F / S - z
     )
@@ -104,11 +97,7 @@ def inverse(uv, z):
 def hsv_image(rgb):
     if rgb.dtype != np.uint8 or rgb.shape != (480, 640, 3):
         raise ValueError("Need original RGB 640x480")
-    neutral = np.percentile(rgb[::6, ::6].reshape(-1, 3), 60, axis=0)
-    gains = np.clip(neutral.mean() / np.maximum(neutral, 1), 0.78, 1.28)
-    lut = np.clip(np.arange(256)[:, None] * gains, 0, 255).astype("uint8")
-    img = cv2.LUT(rgb, lut.reshape(256, 1, 3))
-    return cv2.cvtColor(cv2.GaussianBlur(img, (3, 3), 0.65), cv2.COLOR_RGB2HSV)
+    return cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)
 
 
 def detect_parts(rgb, required=None, *, pale=False):
@@ -141,14 +130,14 @@ def detect_parts(rgb, required=None, *, pale=False):
     return found
 
 
-def visible_pose(part):
+def visible_pose(part, task):
     """Estimate the tabletop pose directly, including when only part is visible."""
     pixels = cv2.findNonZero(part[0])
     hull = cv2.convexHull(pixels)
     center, _, _ = cv2.minAreaRect(hull)
-    xy = inverse(np.asarray(center), BLOCK_MM * 0.5)
+    xy = inverse(np.asarray(center), BLOCK_MM * 0.5, task)
     # The jaw orientation is symmetric under a 90-degree rotation.
-    ground = inverse(hull[:, 0, :], BLOCK_MM * 0.5)
+    ground = inverse(hull[:, 0, :], BLOCK_MM * 0.5, task)
     _, _, angle = cv2.minAreaRect(ground.astype(np.float32))
     return [float(xy[0]), float(xy[1]), 0, float(wrap(angle))]
 
@@ -182,7 +171,7 @@ def column_inputs(f, order):
     return uv, x
 
 
-def refine(f, orders, poses):
+def refine(f, orders, poses, task):
     inputs = []
     coords = []
     keys = []
@@ -191,12 +180,16 @@ def refine(f, orders, poses):
         inputs.extend(x)
         coords.extend([uv] * len(order))
         keys.extend(order)
-    pred = network(np.asarray(inputs, dtype="f") / 255, "pose", vector(coords))
+    pred = network(
+        np.asarray(inputs, dtype="f") / 255,
+        "pose",
+        ray(coords, task) * F / [72.0, 65.0],
+    )
     info = {}
     for c, z, uv in zip(keys, pred, coords):
         lv = softmax(z[4:7])
         ht = softmax(z[7:10])
-        pos = inverse(uv, BLOCK_MM * (ht.argmax() + 0.5)) + 2 * z[:2]
+        pos = inverse(uv, BLOCK_MM * (ht.argmax() + 0.5), task) + 2 * z[:2]
         info[c] = dict(
             xy=pos.tolist(),
             level=int(lv.argmax()),
@@ -226,30 +219,7 @@ def refine(f, orders, poses):
     return info
 
 
-def register(rgb):
-    from importlib.util import spec_from_file_location, module_from_spec
-
-    spec = spec_from_file_location(
-        __name__ + "_view", Path(__file__).with_name("policy_camera.py")
-    )
-    view = module_from_spec(spec)
-    spec.loader.exec_module(view)
-    return view.register(rgb)[0]
-
-
-def rectify(rgb, affine):
-    if np.allclose(affine, np.eye(2, 3), atol=1.0e-5):
-        return rgb
-    return cv2.warpAffine(
-        rgb,
-        affine,
-        (640, 480),
-        flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP,
-        borderMode=cv2.BORDER_REPLICATE,
-    )
-
-
-def grasp_input(front, colors):
+def grasp_input(front, colors, task):
     parts = detect_parts(front, required=colors)
     if "G" in colors and "G" not in parts:
         parts.update(detect_parts(front, required="G", pale=True))
@@ -257,14 +227,14 @@ def grasp_input(front, colors):
     for k in colors:
         if k not in parts:
             raise ValueError("Missing block: " + k)
-        poses[k] = visible_pose(parts[k])
-    refine(parts, [[k] for k in colors], poses)
+        poses[k] = visible_pose(parts[k], task)
+    refine(parts, [[k] for k in colors], poses, task)
     return poses, parts
 
 
 def sort_poses(front, parts):
     # Under a color cast the unbalanced RGB threshold can miss a face the
-    # white-balanced detector already verified. Reuse its measured contours.
+    # color detector already verified. Reuse its measured contours.
     keep = (parts["R"][0] | parts["G"][0]).astype(bool)
     try:
         return estimate(np.where(keep[:, :, None], front, np.uint8(0)))
@@ -610,7 +580,6 @@ class Pick:
         self.b = self.dst[:2] / 1000 + offset(-0.009, self.yaw + self.turn)
         self.floor = (0.110, 0.115 + BLOCK_MM / 1000 * self.dst[2])
         self.high = 0.182
-        self.offset = np.zeros(3)
         self.axis = np.array([0, 0, 4, 2])
         self.last = self.h.copy()
 
@@ -622,7 +591,6 @@ class Pick:
         q[:, 4] += np.deg2rad(self.yaw + u * self.turn)
         q[:, 5] = 0.045 + 0.685 * jaw
         target = command(q, self.arm)
-        target[:, 1:4] += self.offset
         # The calibrated parked posture folds the wrist below the working
         # plane. Nonlinear base coordinates provide clearance near the stand.
         f = smooth(deploy)
@@ -815,9 +783,10 @@ class DummyPolicy:
         if not self.normalized:
             raise ValueError("Select Normalized in the v2 console.")
         self.task = PROMPTS[obs["prompt"]]
-        raw = obs["images"]["front"]
-        front = rectify(raw, register(raw))
-        locations, parts = grasp_input(front, "R" if self.task == "lift" else "RG")
+        front = obs["images"]["front"]
+        locations, parts = grasp_input(
+            front, "R" if self.task == "lift" else "RG", self.task
+        )
         self.last = np.concatenate([obs["state"][k] for k in self.sides]).copy()
         if self.dual:
             tables = sort_poses(front, parts)
@@ -854,11 +823,6 @@ class DummyPolicy:
                 continue
             sk = self.skills[self.active]
             name, goal, n, dwell = stage
-            if self.task == "stack" and name in ("pick", "place"):
-                # Direct position feedback at a scheduled instant. There is
-                # no acceptance threshold, retry, or wait for convergence.
-                sample = observation["state"]["right_arm"] / sk.scale
-                sk.offset = np.clip(sk.last[1:4] - sample[1:4], -4, 4)
             path = np.asarray(list(_segment(sk, goal, n)))
             sk.axis = np.array(goal)
             sk.last = path[-1].copy()

@@ -14,10 +14,6 @@ def weights():
         return dict(f)
 
 
-def vector(uv):
-    return (np.asarray(uv, np.float32) - [327.46, 260.84]) / [72.0, 65.0]
-
-
 def network(x, name, aux=None, params=None):
     p = weights() if params is None else params
     x = np.ascontiguousarray(x, dtype="f")

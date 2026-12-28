@@ -24,12 +24,11 @@ def _load_runtime():
         importlib.import_module(name + ".Lower.sort_skill"),
         importlib.import_module(name + ".RestoreKit.photo"),
         importlib.import_module(name + ".RestoreKit.rl_motor"),
-        importlib.import_module(name + ".RestoreKit.board"),
         importlib.import_module(name + ".Lower.units"),
     )
 
 
-_sort, photo, rl_motor, board, units = _load_runtime()
+_sort, photo, rl_motor, units = _load_runtime()
 SortSkill, estimate = _sort.SortSkill, _sort.estimate
 
 MODEL = Path(__file__).resolve().parents[1] / "RestoreKit" / "skill.npz"
@@ -44,7 +43,7 @@ PROMPTS = {
 PROMPTS.update({t: t for t in tuple(PROMPTS.values())})
 
 
-def grasp_input(front, colors):
+def grasp_input(front, colors, task):
     parts = photo.parts(front, required=colors)
     if "G" in colors and "G" not in parts:
         parts.update(photo.parts(front, required="G", pale=True))
@@ -52,14 +51,14 @@ def grasp_input(front, colors):
     for k in colors:
         if k not in parts:
             raise ValueError("Missing block: " + k)
-        poses[k] = photo.visible_pose(parts[k])
-    photo.refine(parts, [[k] for k in colors], poses)
+        poses[k] = photo.visible_pose(parts[k], task)
+    photo.refine(parts, [[k] for k in colors], poses, task)
     return poses, parts
 
 
 def sort_poses(front, parts):
     # Under a color cast the unbalanced RGB threshold can miss a face the
-    # white-balanced detector already verified. Reuse its measured contours.
+    # color detector already verified. Reuse its measured contours.
     keep = (parts["R"][0] | parts["G"][0]).astype(bool)
     try:
         return estimate(np.where(keep[:, :, None], front, np.uint8(0)))
@@ -88,7 +87,6 @@ class DummyPolicy:
         self.task = None
         self.scales = {}
         self.units = None
-        self.grid = None
         self.last = None
         self.home = None
         self.skills = []
@@ -112,11 +110,11 @@ class DummyPolicy:
             self.scales[k] = v.copy()
 
     def begin(self, q, front):
-        self.grid = board.register(front)
-        front = board.rectify(front, self.grid)
         self.last = q.copy()
         self.skills = []
-        poses, parts = grasp_input(front, "R" if self.task == "lift" else "RG")
+        poses, parts = grasp_input(
+            front, "R" if self.task == "lift" else "RG", self.task
+        )
         limits = self.units.limits
         if not self.dual:
             src = poses["R"][:4]

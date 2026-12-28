@@ -34,8 +34,6 @@ class Skill:
                 0.115 + BLOCK_MM / 1000 * self.dst[2],
             ]
         )
-        self.correction = np.zeros(3)
-        self.trimmed = set()
         self.is_sort = False
         self.closed, self.open = motor.command(
             np.array([[0.0] * 5 + [0.045], [0.0] * 5 + [0.73]]), self.arm
@@ -59,7 +57,6 @@ class Skill:
         q[:, 4] += np.deg2rad(self.yaw + u * self.turn)
         q[:, 5] = 0.045 + 0.685 * jaw
         target = motor.command(q, self.arm)
-        target[:, 1:4] += self.correction
         # The calibrated parked posture folds the wrist below the working
         # plane. Nonlinear base coordinates provide clearance near the stand.
         f = motor.smooth(deploy)
@@ -114,14 +111,6 @@ class Skill:
                 self.phase = 2
             state = [*self.axis.tolist(), self.phase, self.clearance]
             index, _ = skill_q.select(state, self.path)
-            if (
-                self.m["on"]
-                and index == 5
-                and self.axis[2] == 1
-                and self.phase not in self.trimmed
-            ):
-                self.correction = np.clip(self.last[1:4] - measured[1:4], -4, 4)
-                self.trimmed.add(self.phase)
             self.trace.append(
                 dict(tick=self.ticks, state=state, cmd=skill_q.NAMES[index])
             )

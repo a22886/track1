@@ -8,7 +8,6 @@ import importlib
 import importlib.util
 import sys
 from pathlib import Path
-from types import SimpleNamespace
 
 import numpy as np
 
@@ -61,18 +60,11 @@ class DummyPolicy:
             raise ValueError("Select Normalized in the v2 console.")
         self.task = poses.PROMPTS[obs["prompt"]]
         initial = np.concatenate([obs["state"][s] for s in self.sides])
-        # v2 supplies the device scales for Stack / Sort. Lift uses native
-        # dataset coordinates. Do not infer calibration from home readings.
-        if self.task == "lift":
-            self.units = SimpleNamespace(
-                limits=[None, poses.units.NATIVE.T], encode=np.asarray
-            )
-            self.last = initial.copy()
-        else:
-            self.units = poses.units.Units(
-                self.sides, True, self.scales, self.task, initial
-            )
-            self.last = self.units.decode(initial)
+        # Accept the console's native scale hook for every task that supplies it.
+        self.units = poses.units.Units(
+            self.sides, True, self.scales, self.task, initial
+        )
+        self.last = self.units.decode(initial)
         geometry = poses.DummyPolicy(self.config)
         geometry.task = self.task
         geometry.units = self.units
@@ -105,11 +97,6 @@ class DummyPolicy:
                 self.active += 1
                 continue
             goal = a + qnet.DELTA[index]
-            if self.task == "stack" and a[2] == 1 and goal[2] == 0:
-                # One bounded position correction at each fixed approach.
-                # The sample changes only the pose, never the timing.
-                sample = self.units.decode(observation["state"]["right_arm"])
-                sk.correction = np.clip(sk.last[1:4] - sample[1:4], -4, 4)
             path = np.asarray(sk.interpolate(index, goal))
             dwell = 0
             if self.task == "stack" and a[2] == 2 and goal[2] == 1:
