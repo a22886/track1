@@ -1,0 +1,1393 @@
+{
+ "id": "Track1-Sort-v0",
+ "mode": "benchmark",
+ "full_rgb": false,
+ "seed": 100,
+ "policy": "02_RL_All_Tasks.py",
+ "episodes": 20,
+ "successes": 20,
+ "success_rate": 1.0,
+ "runs": [
+  {
+   "task": "sort",
+   "seed": 100,
+   "success": true,
+   "steps": 612,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 0,
+   "highest_red_bottom_m": 0.066819,
+   "initial_xy_yaw": {
+    "red": [
+     0.24019779566024102,
+     0.1918140510204034,
+     -0.22110189626855947
+    ],
+    "green": [
+     0.14515418848330536,
+     0.23404929225189602,
+     0.1010249322563046
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": -2.7939677238464355e-09,
+     "green": -9.313225746154785e-10
+    },
+    "positions_m": {
+     "red": [
+      0.20393039286136627,
+      0.010366219095885754,
+      0.014999998733401299
+     ],
+     "green": [
+      0.20362229645252228,
+      0.38777148723602295,
+      0.015000000596046448
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ],
+     "green": [
+      "left_arm"
+     ]
+    },
+    "gripping": {
+     "red": [],
+     "green": []
+    },
+    "released": true,
+    "quiet": true,
+    "inside": {
+     "red": true,
+     "green": true
+    },
+    "supported": true,
+    "both_arms": true,
+    "stable_frames": 30,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 612,
+    "elapsed_s": 20.4,
+    "joint_limited": false,
+    "reason": "success"
+   },
+   "example": "sort-success"
+  },
+  {
+   "task": "sort",
+   "seed": 101,
+   "success": true,
+   "steps": 612,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 0,
+   "highest_red_bottom_m": 0.064397,
+   "initial_xy_yaw": {
+    "red": [
+     0.25322390067326644,
+     0.1652551557342562,
+     0.29824752998249815
+    ],
+    "green": [
+     0.18369661115486272,
+     0.23399580323888414,
+     -0.28847744626841443
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 1.862645149230957e-09,
+     "green": 1.862645149230957e-09
+    },
+    "positions_m": {
+     "red": [
+      0.2031182199716568,
+      0.01088261604309082,
+      0.015000003390014172
+     ],
+     "green": [
+      0.20451198518276215,
+      0.38302740454673767,
+      0.015000003390014172
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ],
+     "green": [
+      "left_arm"
+     ]
+    },
+    "gripping": {
+     "red": [],
+     "green": []
+    },
+    "released": true,
+    "quiet": true,
+    "inside": {
+     "red": true,
+     "green": true
+    },
+    "supported": true,
+    "both_arms": true,
+    "stable_frames": 30,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 612,
+    "elapsed_s": 20.4,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "sort",
+   "seed": 102,
+   "success": true,
+   "steps": 618,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 0,
+   "highest_red_bottom_m": 0.060267,
+   "initial_xy_yaw": {
+    "red": [
+     0.1591989374005164,
+     0.19062567366210548,
+     0.3391210800532749
+    ],
+    "green": [
+     0.20778479144357093,
+     0.23623750306019597,
+     -0.26963079178595034
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 5.587935447692871e-09,
+     "green": 6.51925802230835e-09
+    },
+    "positions_m": {
+     "red": [
+      0.20304976403713226,
+      0.009512842632830143,
+      0.01500000711530447
+     ],
+     "green": [
+      0.20396816730499268,
+      0.38463854789733887,
+      0.015000006183981895
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ],
+     "green": [
+      "left_arm"
+     ]
+    },
+    "gripping": {
+     "red": [],
+     "green": []
+    },
+    "released": true,
+    "quiet": true,
+    "inside": {
+     "red": true,
+     "green": true
+    },
+    "supported": true,
+    "both_arms": true,
+    "stable_frames": 30,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 618,
+    "elapsed_s": 20.6,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "sort",
+   "seed": 103,
+   "success": true,
+   "steps": 610,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 0,
+   "highest_red_bottom_m": 0.059781,
+   "initial_xy_yaw": {
+    "red": [
+     0.17752198792675367,
+     0.15012364093411734,
+     -0.3329986340439839
+    ],
+    "green": [
+     0.24322143747121183,
+     0.2210447586986014,
+     -0.4151484487568665
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": -1.862645149230957e-09,
+     "green": 0.0
+    },
+    "positions_m": {
+     "red": [
+      0.20310768485069275,
+      0.010020323097705841,
+      0.014999997802078724
+     ],
+     "green": [
+      0.2038952112197876,
+      0.38442501425743103,
+      0.015000001527369022
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ],
+     "green": [
+      "left_arm"
+     ]
+    },
+    "gripping": {
+     "red": [],
+     "green": []
+    },
+    "released": true,
+    "quiet": true,
+    "inside": {
+     "red": true,
+     "green": true
+    },
+    "supported": true,
+    "both_arms": true,
+    "stable_frames": 30,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 610,
+    "elapsed_s": 20.333333333333332,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "sort",
+   "seed": 104,
+   "success": true,
+   "steps": 620,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 0,
+   "highest_red_bottom_m": 0.070785,
+   "initial_xy_yaw": {
+    "red": [
+     0.24062777748434422,
+     0.20252059264626288,
+     -0.29731108383822585
+    ],
+    "green": [
+     0.155049427752913,
+     0.16700776038541232,
+     0.2658714344580496
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 3.725290298461914e-09,
+     "green": 9.313225746154785e-10
+    },
+    "positions_m": {
+     "red": [
+      0.20312140882015228,
+      0.012547072023153305,
+      0.01500000525265932
+     ],
+     "green": [
+      0.2035079449415207,
+      0.3856571912765503,
+      0.015000002458691597
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ],
+     "green": [
+      "left_arm"
+     ]
+    },
+    "gripping": {
+     "red": [],
+     "green": []
+    },
+    "released": true,
+    "quiet": true,
+    "inside": {
+     "red": true,
+     "green": true
+    },
+    "supported": true,
+    "both_arms": true,
+    "stable_frames": 30,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 620,
+    "elapsed_s": 20.666666666666668,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "sort",
+   "seed": 105,
+   "success": true,
+   "steps": 621,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 0,
+   "highest_red_bottom_m": 0.070523,
+   "initial_xy_yaw": {
+    "red": [
+     0.21658344003218533,
+     0.23604349485390091,
+     -0.4223039267260141
+    ],
+    "green": [
+     0.2008045210123705,
+     0.169401162566091,
+     -0.30785907770351195
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 1.862645149230957e-09,
+     "green": -9.313225746154785e-10
+    },
+    "positions_m": {
+     "red": [
+      0.20335355401039124,
+      0.009502222761511803,
+      0.015000003390014172
+     ],
+     "green": [
+      0.20347926020622253,
+      0.3841557204723358,
+      0.015000002458691597
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ],
+     "green": [
+      "left_arm"
+     ]
+    },
+    "gripping": {
+     "red": [],
+     "green": []
+    },
+    "released": true,
+    "quiet": true,
+    "inside": {
+     "red": true,
+     "green": true
+    },
+    "supported": true,
+    "both_arms": true,
+    "stable_frames": 30,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 621,
+    "elapsed_s": 20.7,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "sort",
+   "seed": 106,
+   "success": true,
+   "steps": 611,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 0,
+   "highest_red_bottom_m": 0.062076,
+   "initial_xy_yaw": {
+    "red": [
+     0.25788894265560025,
+     0.12952481712408961,
+     -0.39501685468780656
+    ],
+    "green": [
+     0.1957118555752958,
+     0.23301753699554523,
+     -0.37824847413761853
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": -3.725290298461914e-09,
+     "green": -9.313225746154785e-10
+    },
+    "positions_m": {
+     "red": [
+      0.20309510827064514,
+      0.011439028196036816,
+      0.014999997802078724
+     ],
+     "green": [
+      0.20447131991386414,
+      0.3850780725479126,
+      0.015000002458691597
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ],
+     "green": [
+      "left_arm"
+     ]
+    },
+    "gripping": {
+     "red": [],
+     "green": []
+    },
+    "released": true,
+    "quiet": true,
+    "inside": {
+     "red": true,
+     "green": true
+    },
+    "supported": true,
+    "both_arms": true,
+    "stable_frames": 30,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 611,
+    "elapsed_s": 20.366666666666667,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "sort",
+   "seed": 107,
+   "success": true,
+   "steps": 613,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 0,
+   "highest_red_bottom_m": 0.062149,
+   "initial_xy_yaw": {
+    "red": [
+     0.2178243103280309,
+     0.17850111976404878,
+     0.0028665796425247914
+    ],
+    "green": [
+     0.14918395534412757,
+     0.1715475819455559,
+     0.5126840355249186
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 3.725290298461914e-09,
+     "green": 9.313225746154785e-10
+    },
+    "positions_m": {
+     "red": [
+      0.20335356891155243,
+      0.010056688450276852,
+      0.01500000525265932
+     ],
+     "green": [
+      0.20617447793483734,
+      0.3836893141269684,
+      0.015000002458691597
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ],
+     "green": [
+      "left_arm"
+     ]
+    },
+    "gripping": {
+     "red": [],
+     "green": []
+    },
+    "released": true,
+    "quiet": true,
+    "inside": {
+     "red": true,
+     "green": true
+    },
+    "supported": true,
+    "both_arms": true,
+    "stable_frames": 30,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 613,
+    "elapsed_s": 20.433333333333334,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "sort",
+   "seed": 108,
+   "success": true,
+   "steps": 612,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 0,
+   "highest_red_bottom_m": 0.067349,
+   "initial_xy_yaw": {
+    "red": [
+     0.24271925807943134,
+     0.1958148173901914,
+     -0.400128365077692
+    ],
+    "green": [
+     0.182075922341217,
+     0.1518921957278959,
+     -0.4441840136477058
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 4.6566128730773926e-09,
+     "green": -2.7939677238464355e-09
+    },
+    "positions_m": {
+     "red": [
+      0.2034086138010025,
+      0.0104823037981987,
+      0.015000004321336746
+     ],
+     "green": [
+      0.20319968461990356,
+      0.387260377407074,
+      0.015000000596046448
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ],
+     "green": [
+      "left_arm"
+     ]
+    },
+    "gripping": {
+     "red": [],
+     "green": []
+    },
+    "released": true,
+    "quiet": true,
+    "inside": {
+     "red": true,
+     "green": true
+    },
+    "supported": true,
+    "both_arms": true,
+    "stable_frames": 30,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 612,
+    "elapsed_s": 20.4,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "sort",
+   "seed": 109,
+   "success": true,
+   "steps": 618,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 0,
+   "highest_red_bottom_m": 0.066277,
+   "initial_xy_yaw": {
+    "red": [
+     0.20524906987013347,
+     0.21923779070493177,
+     0.2618790540277096
+    ],
+    "green": [
+     0.1633401484697756,
+     0.14196160337099123,
+     0.004069681904524836
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 5.587935447692871e-09,
+     "green": -9.313225746154785e-10
+    },
+    "positions_m": {
+     "red": [
+      0.20395790040493011,
+      0.009998364374041557,
+      0.01500000711530447
+     ],
+     "green": [
+      0.20348431169986725,
+      0.3844470679759979,
+      0.015000002458691597
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ],
+     "green": [
+      "left_arm"
+     ]
+    },
+    "gripping": {
+     "red": [],
+     "green": []
+    },
+    "released": true,
+    "quiet": true,
+    "inside": {
+     "red": true,
+     "green": true
+    },
+    "supported": true,
+    "both_arms": true,
+    "stable_frames": 30,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 618,
+    "elapsed_s": 20.6,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "sort",
+   "seed": 110,
+   "success": true,
+   "steps": 613,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 0,
+   "highest_red_bottom_m": 0.067262,
+   "initial_xy_yaw": {
+    "red": [
+     0.25165913738123596,
+     0.18239303149821504,
+     0.2225539112952013
+    ],
+    "green": [
+     0.1717712547774854,
+     0.13220428947684928,
+     0.14298777400489449
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 9.313225746154785e-10,
+     "green": -1.862645149230957e-09
+    },
+    "positions_m": {
+     "red": [
+      0.20365247130393982,
+      0.010464731603860855,
+      0.015000002458691597
+     ],
+     "green": [
+      0.20423677563667297,
+      0.3849095404148102,
+      0.014999999664723873
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ],
+     "green": [
+      "left_arm"
+     ]
+    },
+    "gripping": {
+     "red": [],
+     "green": []
+    },
+    "released": true,
+    "quiet": true,
+    "inside": {
+     "red": true,
+     "green": true
+    },
+    "supported": true,
+    "both_arms": true,
+    "stable_frames": 30,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 613,
+    "elapsed_s": 20.433333333333334,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "sort",
+   "seed": 111,
+   "success": true,
+   "steps": 610,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 0,
+   "highest_red_bottom_m": 0.060719,
+   "initial_xy_yaw": {
+    "red": [
+     0.15843936271427994,
+     0.14396196970740438,
+     0.00624581553715009
+    ],
+    "green": [
+     0.21897426481445012,
+     0.21096905822672224,
+     -0.40921604813484
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 9.313225746154785e-10,
+     "green": 2.7939677238464355e-09
+    },
+    "positions_m": {
+     "red": [
+      0.20382410287857056,
+      0.010717046447098255,
+      0.015000004321336746
+     ],
+     "green": [
+      0.20371706783771515,
+      0.38407614827156067,
+      0.015000004321336746
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ],
+     "green": [
+      "left_arm"
+     ]
+    },
+    "gripping": {
+     "red": [],
+     "green": []
+    },
+    "released": true,
+    "quiet": true,
+    "inside": {
+     "red": true,
+     "green": true
+    },
+    "supported": true,
+    "both_arms": true,
+    "stable_frames": 30,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 610,
+    "elapsed_s": 20.333333333333332,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "sort",
+   "seed": 112,
+   "success": true,
+   "steps": 621,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 0,
+   "highest_red_bottom_m": 0.06158,
+   "initial_xy_yaw": {
+    "red": [
+     0.15397508156091863,
+     0.21954520017440263,
+     0.3127700785602827
+    ],
+    "green": [
+     0.1420875938356595,
+     0.1336180324719668,
+     -0.003710906001936465
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 0.0,
+     "green": 0.0
+    },
+    "positions_m": {
+     "red": [
+      0.20335860550403595,
+      0.00970755610615015,
+      0.015000001527369022
+     ],
+     "green": [
+      0.20319108664989471,
+      0.38525497913360596,
+      0.015000003390014172
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ],
+     "green": [
+      "left_arm"
+     ]
+    },
+    "gripping": {
+     "red": [],
+     "green": []
+    },
+    "released": true,
+    "quiet": true,
+    "inside": {
+     "red": true,
+     "green": true
+    },
+    "supported": true,
+    "both_arms": true,
+    "stable_frames": 30,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 621,
+    "elapsed_s": 20.7,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "sort",
+   "seed": 113,
+   "success": true,
+   "steps": 611,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 0,
+   "highest_red_bottom_m": 0.060731,
+   "initial_xy_yaw": {
+    "red": [
+     0.14846937275366698,
+     0.14189732238765254,
+     -0.37200357004165346
+    ],
+    "green": [
+     0.21325920431140566,
+     0.17646774412166283,
+     0.5224004777049259
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 2.7939677238464355e-09,
+     "green": 3.725290298461914e-09
+    },
+    "positions_m": {
+     "red": [
+      0.2043720930814743,
+      0.010426808148622513,
+      0.015000004321336746
+     ],
+     "green": [
+      0.20402882993221283,
+      0.38270220160484314,
+      0.015000003390014172
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ],
+     "green": [
+      "left_arm"
+     ]
+    },
+    "gripping": {
+     "red": [],
+     "green": []
+    },
+    "released": true,
+    "quiet": true,
+    "inside": {
+     "red": true,
+     "green": true
+    },
+    "supported": true,
+    "both_arms": true,
+    "stable_frames": 30,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 611,
+    "elapsed_s": 20.366666666666667,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "sort",
+   "seed": 114,
+   "success": true,
+   "steps": 610,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 0,
+   "highest_red_bottom_m": 0.060516,
+   "initial_xy_yaw": {
+    "red": [
+     0.22734659294116222,
+     0.14092182111836146,
+     -0.0697598756970298
+    ],
+    "green": [
+     0.2016088324793459,
+     0.22496684538629344,
+     -0.40916877417924247
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 9.313225746154785e-10,
+     "green": 1.862645149230957e-09
+    },
+    "positions_m": {
+     "red": [
+      0.20339660346508026,
+      0.010463452897965908,
+      0.015000002458691597
+     ],
+     "green": [
+      0.20371891558170319,
+      0.3836430013179779,
+      0.015000003390014172
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ],
+     "green": [
+      "left_arm"
+     ]
+    },
+    "gripping": {
+     "red": [],
+     "green": []
+    },
+    "released": true,
+    "quiet": true,
+    "inside": {
+     "red": true,
+     "green": true
+    },
+    "supported": true,
+    "both_arms": true,
+    "stable_frames": 30,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 610,
+    "elapsed_s": 20.333333333333332,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "sort",
+   "seed": 115,
+   "success": true,
+   "steps": 612,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 43,
+   "highest_red_bottom_m": 0.064788,
+   "initial_xy_yaw": {
+    "red": [
+     0.22428056290265358,
+     0.1926154160041191,
+     0.04625373246321951
+    ],
+    "green": [
+     0.2385376669415588,
+     0.12508643959987908,
+     -0.40022388659542396
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 3.725290298461914e-09,
+     "green": -9.313225746154785e-10
+    },
+    "positions_m": {
+     "red": [
+      0.2035885751247406,
+      0.009831721894443035,
+      0.015000003390014172
+     ],
+     "green": [
+      0.20369791984558105,
+      0.3882233500480652,
+      0.015000000596046448
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ],
+     "green": [
+      "left_arm"
+     ]
+    },
+    "gripping": {
+     "red": [],
+     "green": []
+    },
+    "released": true,
+    "quiet": true,
+    "inside": {
+     "red": true,
+     "green": true
+    },
+    "supported": true,
+    "both_arms": true,
+    "stable_frames": 30,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 612,
+    "elapsed_s": 20.4,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "sort",
+   "seed": 116,
+   "success": true,
+   "steps": 620,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 0,
+   "highest_red_bottom_m": 0.061899,
+   "initial_xy_yaw": {
+    "red": [
+     0.16068437190456322,
+     0.22321527683930492,
+     0.47875584901820256
+    ],
+    "green": [
+     0.2541028667001859,
+     0.18186070444686203,
+     0.10297074378552862
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 0.0,
+     "green": 0.0
+    },
+    "positions_m": {
+     "red": [
+      0.20312166213989258,
+      0.00956796295940876,
+      0.015000001527369022
+     ],
+     "green": [
+      0.2042054533958435,
+      0.382670134305954,
+      0.015000001527369022
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ],
+     "green": [
+      "left_arm"
+     ]
+    },
+    "gripping": {
+     "red": [],
+     "green": []
+    },
+    "released": true,
+    "quiet": true,
+    "inside": {
+     "red": true,
+     "green": true
+    },
+    "supported": true,
+    "both_arms": true,
+    "stable_frames": 30,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 620,
+    "elapsed_s": 20.666666666666668,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "sort",
+   "seed": 117,
+   "success": true,
+   "steps": 612,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 0,
+   "highest_red_bottom_m": 0.061286,
+   "initial_xy_yaw": {
+    "red": [
+     0.24500141120886318,
+     0.14268267039915414,
+     0.10897257124857573
+    ],
+    "green": [
+     0.18325595253577182,
+     0.1824955804438806,
+     -0.2068780078994656
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": -9.313225746154785e-10,
+     "green": 0.0
+    },
+    "positions_m": {
+     "red": [
+      0.20311680436134338,
+      0.011135363951325417,
+      0.015000000596046448
+     ],
+     "green": [
+      0.2037668526172638,
+      0.3853483498096466,
+      0.014999999664723873
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ],
+     "green": [
+      "left_arm"
+     ]
+    },
+    "gripping": {
+     "red": [],
+     "green": []
+    },
+    "released": true,
+    "quiet": true,
+    "inside": {
+     "red": true,
+     "green": true
+    },
+    "supported": true,
+    "both_arms": true,
+    "stable_frames": 30,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 612,
+    "elapsed_s": 20.4,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "sort",
+   "seed": 118,
+   "success": true,
+   "steps": 621,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 0,
+   "highest_red_bottom_m": 0.065648,
+   "initial_xy_yaw": {
+    "red": [
+     0.2516827573550202,
+     0.23000693468181643,
+     -0.23294466666090136
+    ],
+    "green": [
+     0.16585667432760184,
+     0.1844030302019815,
+     -0.4851905150941292
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 0.0,
+     "green": 1.862645149230957e-09
+    },
+    "positions_m": {
+     "red": [
+      0.20315870642662048,
+      0.00943338219076395,
+      0.015000001527369022
+     ],
+     "green": [
+      0.2036321610212326,
+      0.3876354992389679,
+      0.015000003390014172
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ],
+     "green": [
+      "left_arm"
+     ]
+    },
+    "gripping": {
+     "red": [],
+     "green": []
+    },
+    "released": true,
+    "quiet": true,
+    "inside": {
+     "red": true,
+     "green": true
+    },
+    "supported": true,
+    "both_arms": true,
+    "stable_frames": 30,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 621,
+    "elapsed_s": 20.7,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "sort",
+   "seed": 119,
+   "success": true,
+   "steps": 622,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 0,
+   "highest_red_bottom_m": 0.069274,
+   "initial_xy_yaw": {
+    "red": [
+     0.2547488479249531,
+     0.20699656779750836,
+     0.3340743560802968
+    ],
+    "green": [
+     0.15722651744897959,
+     0.2097433421055734,
+     -0.49859643153878963
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 3.725290298461914e-09,
+     "green": -2.7939677238464355e-09
+    },
+    "positions_m": {
+     "red": [
+      0.20333993434906006,
+      0.00934742484241724,
+      0.015000003390014172
+     ],
+     "green": [
+      0.20340116322040558,
+      0.38522833585739136,
+      0.014999998733401299
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ],
+     "green": [
+      "left_arm"
+     ]
+    },
+    "gripping": {
+     "red": [],
+     "green": []
+    },
+    "released": true,
+    "quiet": true,
+    "inside": {
+     "red": true,
+     "green": true
+    },
+    "supported": true,
+    "both_arms": true,
+    "stable_frames": 30,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 622,
+    "elapsed_s": 20.733333333333334,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  }
+ ]
+}

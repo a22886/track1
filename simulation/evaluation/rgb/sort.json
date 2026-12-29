@@ -1,0 +1,82 @@
+{
+ "id": "Track1-Sort-v0",
+ "mode": "benchmark",
+ "full_rgb": true,
+ "seed": 100,
+ "policy": "02_RL_All_Tasks.py",
+ "episodes": 1,
+ "successes": 1,
+ "success_rate": 1.0,
+ "runs": [
+  {
+   "task": "sort",
+   "seed": 100,
+   "success": true,
+   "steps": 612,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 0,
+   "highest_red_bottom_m": 0.066819,
+   "initial_xy_yaw": {
+    "red": [
+     0.24019779566024102,
+     0.1918140510204034,
+     -0.22110189626855947
+    ],
+    "green": [
+     0.14515418848330536,
+     0.23404929225189602,
+     0.1010249322563046
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": -2.7939677238464355e-09,
+     "green": -9.313225746154785e-10
+    },
+    "positions_m": {
+     "red": [
+      0.20393039286136627,
+      0.010366219095885754,
+      0.014999998733401299
+     ],
+     "green": [
+      0.20362229645252228,
+      0.38777148723602295,
+      0.015000000596046448
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ],
+     "green": [
+      "left_arm"
+     ]
+    },
+    "gripping": {
+     "red": [],
+     "green": []
+    },
+    "released": true,
+    "quiet": true,
+    "inside": {
+     "red": true,
+     "green": true
+    },
+    "supported": true,
+    "both_arms": true,
+    "stable_frames": 30,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 612,
+    "elapsed_s": 20.4,
+    "joint_limited": false,
+    "reason": "success"
+   },
+   "example": "sort-success"
+  }
+ ]
+}

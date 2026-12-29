@@ -1,0 +1,59 @@
+{
+ "id": "Track1-Lift-v0",
+ "mode": "benchmark",
+ "full_rgb": true,
+ "seed": 111,
+ "policy": "02_RL_All_Tasks.py",
+ "episodes": 1,
+ "successes": 0,
+ "success_rate": 0.0,
+ "runs": [
+  {
+   "task": "lift",
+   "seed": 111,
+   "success": false,
+   "steps": 1350,
+   "terminated": false,
+   "truncated": true,
+   "reward": 0.0,
+   "policy_error": null,
+   "limited_steps": 1235,
+   "highest_red_bottom_m": 0.0,
+   "initial_xy_yaw": {
+    "red": [
+     0.15843936271427994,
+     -0.03834499728300596,
+     0.00624581553715009
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 2.7939677238464355e-09
+    },
+    "positions_m": {
+     "red": [
+      0.158660426735878,
+      -0.038399577140808105,
+      0.015000002458691597
+     ]
+    },
+    "grasped_by": {
+     "red": []
+    },
+    "gripping": {
+     "red": []
+    },
+    "released": true,
+    "quiet": true,
+    "stable_frames": 0,
+    "is_success": false,
+    "success": false,
+    "elapsed_steps": 1350,
+    "elapsed_s": 45.0,
+    "joint_limited": true,
+    "reason": "timeout"
+   },
+   "example": "lift-timeout"
+  }
+ ]
+}

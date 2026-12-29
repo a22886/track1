@@ -1,0 +1,76 @@
+{
+ "id": "Track1-Stack-v0",
+ "mode": "benchmark",
+ "full_rgb": true,
+ "seed": 104,
+ "policy": "02_RL_All_Tasks.py",
+ "episodes": 1,
+ "successes": 0,
+ "success_rate": 0.0,
+ "runs": [
+  {
+   "task": "stack",
+   "seed": 104,
+   "success": false,
+   "steps": 1350,
+   "terminated": false,
+   "truncated": true,
+   "reward": 0.0,
+   "policy_error": null,
+   "limited_steps": 1092,
+   "highest_red_bottom_m": 0.070806,
+   "initial_xy_yaw": {
+    "red": [
+     0.24062777748434422,
+     0.025442074132536345,
+     -0.29731108383822585
+    ],
+    "green": [
+     0.155049427752913,
+     -0.013241546723033001,
+     0.2658714344580496
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 0.0299999862909317,
+     "green": -2.9802322387695312e-08
+    },
+    "positions_m": {
+     "red": [
+      0.15456053614616394,
+      -0.0033535936381667852,
+      0.04500001668930054
+     ],
+     "green": [
+      0.15504947304725647,
+      -0.013241620734333992,
+      0.014999998733401299
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ],
+     "green": []
+    },
+    "gripping": {
+     "red": [],
+     "green": []
+    },
+    "released": true,
+    "quiet": true,
+    "center_error_m": 0.009900107979774475,
+    "supported": true,
+    "stable_frames": 0,
+    "is_success": false,
+    "success": false,
+    "elapsed_steps": 1350,
+    "elapsed_s": 45.0,
+    "joint_limited": true,
+    "reason": "timeout"
+   },
+   "example": "stack-timeout"
+  }
+ ]
+}

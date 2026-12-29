@@ -1,0 +1,63 @@
+{
+ "id": "Track1-Lift-v0",
+ "mode": "benchmark",
+ "full_rgb": true,
+ "seed": 100,
+ "policy": "02_RL_All_Tasks.py",
+ "episodes": 1,
+ "successes": 1,
+ "success_rate": 1.0,
+ "runs": [
+  {
+   "task": "lift",
+   "seed": 100,
+   "success": true,
+   "steps": 116,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 0,
+   "highest_red_bottom_m": 0.052051,
+   "initial_xy_yaw": {
+    "red": [
+     0.24019779566024102,
+     0.013779591290082237,
+     -0.22110189626855947
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 0.05205143243074417
+    },
+    "positions_m": {
+     "red": [
+      0.22857539355754852,
+      0.015704968944191933,
+      0.0671924501657486
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "gripping": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "released": false,
+    "quiet": false,
+    "stable_frames": 1,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 116,
+    "elapsed_s": 3.8666666666666667,
+    "joint_limited": false,
+    "reason": "success"
+   },
+   "example": "lift-success"
+  }
+ ]
+}

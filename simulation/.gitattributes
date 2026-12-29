@@ -1,0 +1,7 @@
+*.stl binary
+*.npz binary
+*.jpg binary
+*.json text eol=lf
+*.urdf text eol=lf
+*.py text eol=lf
+*.md text eol=lf
