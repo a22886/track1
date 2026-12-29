@@ -1,0 +1,89 @@
+{
+  "lift": {
+    "check": true,
+    "simulated": true,
+    "seconds": 45.025,
+    "calls": 961,
+    "sent_steps": 961,
+    "hz": 21.34,
+    "output_width": 6,
+    "step2_changed": true,
+    "step33_changed": true,
+    "identical_adjacent_steps": 0,
+    "span": [
+      39.286,
+      126.215,
+      105.057,
+      36.139,
+      16.709,
+      34.24
+    ],
+    "max_delta": 9.323,
+    "p99_delta": 6.189,
+    "v2_limited_commands": 0,
+    "limited_dimensions": [],
+    "result": "Policy run finished. Followers are holding their last targets."
+  },
+  "stack": {
+    "check": true,
+    "simulated": true,
+    "seconds": 45.064,
+    "calls": 1200,
+    "sent_steps": 1200,
+    "hz": 26.63,
+    "output_width": 6,
+    "step2_changed": true,
+    "step33_changed": true,
+    "identical_adjacent_steps": 0,
+    "span": [
+      44.006,
+      131.007,
+      117.823,
+      39.102,
+      38.114,
+      38.764
+    ],
+    "max_delta": 7.237,
+    "p99_delta": 5.338,
+    "v2_limited_commands": 15,
+    "limited_dimensions": [
+      3
+    ],
+    "result": "Policy run finished. Followers are holding their last targets."
+  },
+  "sort": {
+    "check": true,
+    "simulated": true,
+    "seconds": 45.066,
+    "calls": 1111,
+    "sent_steps": 1111,
+    "hz": 24.65,
+    "output_width": 12,
+    "step2_changed": true,
+    "step33_changed": true,
+    "identical_adjacent_steps": 0,
+    "span": [
+      117.726,
+      144.043,
+      152.439,
+      50.427,
+      40.294,
+      49.31,
+      111.941,
+      136.183,
+      134.245,
+      38.024,
+      23.082,
+      38.06
+    ],
+    "max_delta": 11.53,
+    "p99_delta": 8.462,
+    "v2_limited_commands": 30,
+    "limited_dimensions": [
+      1,
+      5,
+      9
+    ],
+    "result": "Policy run finished. Followers are holding their last targets."
+  }
+}

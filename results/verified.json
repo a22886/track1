@@ -1,0 +1,70 @@
+{
+ "policy": {
+  "lift": {
+   "episodes": 50,
+   "steps": 5749,
+   "successes": 50
+  },
+  "stack": {
+   "episodes": 50,
+   "steps": 16679,
+   "successes": 47
+  },
+  "sort": {
+   "episodes": 50,
+   "steps": 31470,
+   "successes": 49
+  }
+ },
+ "same": {
+  "lift": {
+   "episodes": 20,
+   "steps": 2320,
+   "successes": 20
+  },
+  "stack": {
+   "episodes": 20,
+   "steps": 5389,
+   "successes": 20
+  },
+  "sort": {
+   "episodes": 20,
+   "steps": 12300,
+   "successes": 20
+  }
+ },
+ "still": {
+  "lift": {
+   "episodes": 20,
+   "steps": 2319,
+   "successes": 20
+  },
+  "stack": {
+   "episodes": 20,
+   "steps": 5389,
+   "successes": 20
+  },
+  "sort": {
+   "episodes": 20,
+   "steps": 12300,
+   "successes": 20
+  }
+ },
+ "full": {
+  "lift": {
+   "episodes": 1,
+   "steps": 114,
+   "successes": 1
+  },
+  "stack": {
+   "episodes": 1,
+   "steps": 268,
+   "successes": 1
+  },
+  "sort": {
+   "episodes": 1,
+   "steps": 618,
+   "successes": 1
+  }
+ }
+}

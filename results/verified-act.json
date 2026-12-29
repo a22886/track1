@@ -1,0 +1,19 @@
+{
+ "act": {
+  "lift": {
+   "episodes": 20,
+   "steps": 27000,
+   "successes": 0
+  },
+  "stack": {
+   "episodes": 20,
+   "steps": 27000,
+   "successes": 0
+  },
+  "sort": {
+   "episodes": 20,
+   "steps": 27000,
+   "successes": 0
+  }
+ }
+}

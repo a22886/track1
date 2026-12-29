@@ -1,0 +1,1210 @@
+{
+ "id": "Track1-Lift-v0",
+ "mode": "benchmark",
+ "full_rgb": false,
+ "seed": 2000,
+ "policy": "02_RL_All_Tasks.py",
+ "episodes": 24,
+ "successes": 23,
+ "success_rate": 0.9583333333333334,
+ "runs": [
+  {
+   "task": "lift",
+   "seed": 2000,
+   "success": true,
+   "steps": 114,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 0,
+   "highest_red_bottom_m": 0.050033,
+   "initial_xy_yaw": {
+    "red": [
+     0.2090163582629163,
+     0.021083802333732214,
+     -0.49528495824313995
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 0.05003255978226662
+    },
+    "positions_m": {
+     "red": [
+      0.19850552082061768,
+      0.024965856224298477,
+      0.06522344797849655
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "gripping": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "released": false,
+    "quiet": false,
+    "stable_frames": 1,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 114,
+    "elapsed_s": 3.8,
+    "joint_limited": false,
+    "reason": "success"
+   },
+   "example": "lift-success"
+  },
+  {
+   "task": "lift",
+   "seed": 2001,
+   "success": true,
+   "steps": 114,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 0,
+   "highest_red_bottom_m": 0.05029,
+   "initial_xy_yaw": {
+    "red": [
+     0.1908403762994429,
+     -0.03414560925793937,
+     -0.026074951761744014
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 0.0502900704741478
+    },
+    "positions_m": {
+     "red": [
+      0.177376851439476,
+      -0.03332311287522316,
+      0.06541357189416885
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "gripping": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "released": false,
+    "quiet": false,
+    "stable_frames": 1,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 114,
+    "elapsed_s": 3.8,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "lift",
+   "seed": 2002,
+   "success": true,
+   "steps": 116,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 0,
+   "highest_red_bottom_m": 0.051986,
+   "initial_xy_yaw": {
+    "red": [
+     0.2466511228823621,
+     0.05820676975873023,
+     0.16557513944114843
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 0.05198562890291214
+    },
+    "positions_m": {
+     "red": [
+      0.233420729637146,
+      0.05650971457362175,
+      0.06709329038858414
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "gripping": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "released": false,
+    "quiet": false,
+    "stable_frames": 1,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 116,
+    "elapsed_s": 3.8666666666666667,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "lift",
+   "seed": 2003,
+   "success": true,
+   "steps": 114,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 3,
+   "highest_red_bottom_m": 0.05043,
+   "initial_xy_yaw": {
+    "red": [
+     0.17535556994741983,
+     0.048501388494756166,
+     0.15848893338965786
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 0.050429780036211014
+    },
+    "positions_m": {
+     "red": [
+      0.1621779352426529,
+      0.046044230461120605,
+      0.06553293764591217
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "gripping": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "released": false,
+    "quiet": false,
+    "stable_frames": 1,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 114,
+    "elapsed_s": 3.8,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "lift",
+   "seed": 2004,
+   "success": true,
+   "steps": 115,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 0,
+   "highest_red_bottom_m": 0.052217,
+   "initial_xy_yaw": {
+    "red": [
+     0.21682436198117955,
+     -0.023509433962333168,
+     0.4359199342137068
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 0.05221722275018692
+    },
+    "positions_m": {
+     "red": [
+      0.20479921996593475,
+      -0.028116021305322647,
+      0.06740950047969818
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "gripping": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "released": false,
+    "quiet": false,
+    "stable_frames": 1,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 115,
+    "elapsed_s": 3.8333333333333335,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "lift",
+   "seed": 2005,
+   "success": true,
+   "steps": 115,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 0,
+   "highest_red_bottom_m": 0.05219,
+   "initial_xy_yaw": {
+    "red": [
+     0.22612964026567367,
+     3.224953215207049e-05,
+     0.3194758515358409
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 0.05218964442610741
+    },
+    "positions_m": {
+     "red": [
+      0.2131740301847458,
+      -0.002949441084638238,
+      0.06734220683574677
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "gripping": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "released": false,
+    "quiet": false,
+    "stable_frames": 1,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 115,
+    "elapsed_s": 3.8333333333333335,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "lift",
+   "seed": 2006,
+   "success": true,
+   "steps": 116,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 0,
+   "highest_red_bottom_m": 0.052011,
+   "initial_xy_yaw": {
+    "red": [
+     0.24463716390037754,
+     0.009206737771074829,
+     -0.2066531410600363
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 0.052011165767908096
+    },
+    "positions_m": {
+     "red": [
+      0.23314352333545685,
+      0.011034524068236351,
+      0.0671406090259552
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "gripping": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "released": false,
+    "quiet": false,
+    "stable_frames": 1,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 116,
+    "elapsed_s": 3.8666666666666667,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "lift",
+   "seed": 2007,
+   "success": true,
+   "steps": 116,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 0,
+   "highest_red_bottom_m": 0.052123,
+   "initial_xy_yaw": {
+    "red": [
+     0.23118462581354304,
+     -0.00016005439788487758,
+     -0.2966021198439702
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 0.05212315917015076
+    },
+    "positions_m": {
+     "red": [
+      0.2197921872138977,
+      0.00243106740526855,
+      0.06726203113794327
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "gripping": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "released": false,
+    "quiet": false,
+    "stable_frames": 1,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 116,
+    "elapsed_s": 3.8666666666666667,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "lift",
+   "seed": 2008,
+   "success": true,
+   "steps": 116,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 0,
+   "highest_red_bottom_m": 0.052018,
+   "initial_xy_yaw": {
+    "red": [
+     0.24741890124064125,
+     0.024686147525979175,
+     0.3631976539341826
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 0.052018195390701294
+    },
+    "positions_m": {
+     "red": [
+      0.23448003828525543,
+      0.02078978344798088,
+      0.06714248657226562
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "gripping": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "released": false,
+    "quiet": false,
+    "stable_frames": 1,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 116,
+    "elapsed_s": 3.8666666666666667,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "lift",
+   "seed": 2009,
+   "success": true,
+   "steps": 117,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 9,
+   "highest_red_bottom_m": 0.050831,
+   "initial_xy_yaw": {
+    "red": [
+     0.1654349306851037,
+     0.014377667432939494,
+     0.5087408326441195
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 0.05083147808909416
+    },
+    "positions_m": {
+     "red": [
+      0.15360046923160553,
+      0.00910253543406725,
+      0.0659317746758461
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "gripping": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "released": false,
+    "quiet": false,
+    "stable_frames": 1,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 117,
+    "elapsed_s": 3.9,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "lift",
+   "seed": 2010,
+   "success": true,
+   "steps": 116,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 8,
+   "highest_red_bottom_m": 0.050742,
+   "initial_xy_yaw": {
+    "red": [
+     0.16921894944557114,
+     0.012286965389361505,
+     -0.18732656328930103
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 0.05074162408709526
+    },
+    "positions_m": {
+     "red": [
+      0.1567806899547577,
+      0.014623207971453667,
+      0.06582995504140854
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "gripping": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "released": false,
+    "quiet": false,
+    "stable_frames": 1,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 116,
+    "elapsed_s": 3.8666666666666667,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "lift",
+   "seed": 2011,
+   "success": true,
+   "steps": 116,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 0,
+   "highest_red_bottom_m": 0.052125,
+   "initial_xy_yaw": {
+    "red": [
+     0.22970000011028638,
+     -0.028268446224297566,
+     0.1913871230048928
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 0.052125483751297
+    },
+    "positions_m": {
+     "red": [
+      0.2165510207414627,
+      -0.02960166335105896,
+      0.06727740168571472
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "gripping": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "released": false,
+    "quiet": false,
+    "stable_frames": 1,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 116,
+    "elapsed_s": 3.8666666666666667,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "lift",
+   "seed": 2012,
+   "success": true,
+   "steps": 115,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 4,
+   "highest_red_bottom_m": 0.050523,
+   "initial_xy_yaw": {
+    "red": [
+     0.16853825531520764,
+     -0.050066730140898234,
+     -0.14944176067041742
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 0.05052250996232033
+    },
+    "positions_m": {
+     "red": [
+      0.1565389633178711,
+      -0.04731320962309837,
+      0.06562679260969162
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "gripping": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "released": false,
+    "quiet": false,
+    "stable_frames": 1,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 115,
+    "elapsed_s": 3.8333333333333335,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "lift",
+   "seed": 2013,
+   "success": true,
+   "steps": 115,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 6,
+   "highest_red_bottom_m": 0.050606,
+   "initial_xy_yaw": {
+    "red": [
+     0.1725361373780801,
+     -0.027057221228507178,
+     -0.3178653079697068
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 0.05060560256242752
+    },
+    "positions_m": {
+     "red": [
+      0.16095872223377228,
+      -0.024313723668456078,
+      0.06567554920911789
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "gripping": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "released": false,
+    "quiet": false,
+    "stable_frames": 1,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 115,
+    "elapsed_s": 3.8333333333333335,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "lift",
+   "seed": 2014,
+   "success": true,
+   "steps": 116,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 0,
+   "highest_red_bottom_m": 0.051952,
+   "initial_xy_yaw": {
+    "red": [
+     0.2502300833737597,
+     0.028138588782968106,
+     -0.24549183751316928
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 0.051952265202999115
+    },
+    "positions_m": {
+     "red": [
+      0.23885488510131836,
+      0.029795976355671883,
+      0.06710261851549149
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "gripping": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "released": false,
+    "quiet": false,
+    "stable_frames": 1,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 116,
+    "elapsed_s": 3.8666666666666667,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "lift",
+   "seed": 2015,
+   "success": true,
+   "steps": 114,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 0,
+   "highest_red_bottom_m": 0.050139,
+   "initial_xy_yaw": {
+    "red": [
+     0.20048866455794748,
+     -0.03186779501170657,
+     0.28423855066910475
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 0.050138603895902634
+    },
+    "positions_m": {
+     "red": [
+      0.18768854439258575,
+      -0.03473999351263046,
+      0.0653153583407402
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "gripping": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "released": false,
+    "quiet": false,
+    "stable_frames": 1,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 114,
+    "elapsed_s": 3.8,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "lift",
+   "seed": 2016,
+   "success": true,
+   "steps": 116,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 0,
+   "highest_red_bottom_m": 0.051985,
+   "initial_xy_yaw": {
+    "red": [
+     0.2560626620113326,
+     -0.017559542588218166,
+     -0.25586640049500003
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 0.051985010504722595
+    },
+    "positions_m": {
+     "red": [
+      0.24418839812278748,
+      -0.01567837968468666,
+      0.06709098815917969
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "gripping": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "released": false,
+    "quiet": false,
+    "stable_frames": 1,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 116,
+    "elapsed_s": 3.8666666666666667,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "lift",
+   "seed": 2017,
+   "success": true,
+   "steps": 116,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 0,
+   "highest_red_bottom_m": 0.051985,
+   "initial_xy_yaw": {
+    "red": [
+     0.2530312753774338,
+     0.00624122180518983,
+     0.33011337413285746
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 0.05198520049452782
+    },
+    "positions_m": {
+     "red": [
+      0.23979437351226807,
+      0.002938956720754504,
+      0.06712065637111664
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "gripping": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "released": false,
+    "quiet": false,
+    "stable_frames": 1,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 116,
+    "elapsed_s": 3.8666666666666667,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "lift",
+   "seed": 2018,
+   "success": true,
+   "steps": 114,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 0,
+   "highest_red_bottom_m": 0.050116,
+   "initial_xy_yaw": {
+    "red": [
+     0.19848839510155963,
+     -0.03713232138776272,
+     0.429994481167167
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 0.0501164011657238
+    },
+    "positions_m": {
+     "red": [
+      0.18626812100410461,
+      -0.04157721996307373,
+      0.06531780958175659
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "gripping": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "released": false,
+    "quiet": false,
+    "stable_frames": 1,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 114,
+    "elapsed_s": 3.8,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "lift",
+   "seed": 2019,
+   "success": true,
+   "steps": 117,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 13,
+   "highest_red_bottom_m": 0.051245,
+   "initial_xy_yaw": {
+    "red": [
+     0.1573639567654336,
+     -0.0050499412959085915,
+     -0.1672452739105061
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 0.05124543979763985
+    },
+    "positions_m": {
+     "red": [
+      0.14517933130264282,
+      -0.003183648455888033,
+      0.06628881394863129
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "gripping": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "released": false,
+    "quiet": false,
+    "stable_frames": 1,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 117,
+    "elapsed_s": 3.9,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "lift",
+   "seed": 2020,
+   "success": true,
+   "steps": 114,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 0,
+   "highest_red_bottom_m": 0.050238,
+   "initial_xy_yaw": {
+    "red": [
+     0.19619690519867436,
+     0.003749752199739602,
+     0.3811676369331526
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 0.05023793876171112
+    },
+    "positions_m": {
+     "red": [
+      0.18340937793254852,
+      -0.00036598581937141716,
+      0.06539104133844376
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "gripping": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "released": false,
+    "quiet": false,
+    "stable_frames": 1,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 114,
+    "elapsed_s": 3.8,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "lift",
+   "seed": 2021,
+   "success": true,
+   "steps": 116,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 0,
+   "highest_red_bottom_m": 0.052077,
+   "initial_xy_yaw": {
+    "red": [
+     0.23083373935216,
+     0.055848587708266235,
+     0.09682706388900353
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 0.052076902240514755
+    },
+    "positions_m": {
+     "red": [
+      0.21750518679618835,
+      0.054488521069288254,
+      0.06720110028982162
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "gripping": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "released": false,
+    "quiet": false,
+    "stable_frames": 1,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 116,
+    "elapsed_s": 3.8666666666666667,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "lift",
+   "seed": 2022,
+   "success": true,
+   "steps": 114,
+   "terminated": true,
+   "truncated": false,
+   "reward": 1.0,
+   "policy_error": null,
+   "limited_steps": 4,
+   "highest_red_bottom_m": 0.050456,
+   "initial_xy_yaw": {
+    "red": [
+     0.1696911276143119,
+     -0.047655212475590666,
+     0.1170383305831536
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 0.050455644726753235
+    },
+    "positions_m": {
+     "red": [
+      0.15852899849414825,
+      -0.046036671847105026,
+      0.06559575349092484
+     ]
+    },
+    "grasped_by": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "gripping": {
+     "red": [
+      "right_arm"
+     ]
+    },
+    "released": false,
+    "quiet": false,
+    "stable_frames": 1,
+    "is_success": true,
+    "success": true,
+    "elapsed_steps": 114,
+    "elapsed_s": 3.8,
+    "joint_limited": false,
+    "reason": "success"
+   }
+  },
+  {
+   "task": "lift",
+   "seed": 2023,
+   "success": false,
+   "steps": 1350,
+   "terminated": false,
+   "truncated": true,
+   "reward": 0.0,
+   "policy_error": null,
+   "limited_steps": 1246,
+   "highest_red_bottom_m": 0.0,
+   "initial_xy_yaw": {
+    "red": [
+     0.1505665345715341,
+     -0.03210631459085378,
+     -0.40508684833858155
+    ]
+   },
+   "final": {
+    "bottom_m": {
+     "red": 1.862645149230957e-09
+    },
+    "positions_m": {
+     "red": [
+      0.1345358043909073,
+      -0.03548288717865944,
+      0.015000003390014172
+     ]
+    },
+    "grasped_by": {
+     "red": []
+    },
+    "gripping": {
+     "red": []
+    },
+    "released": true,
+    "quiet": true,
+    "stable_frames": 0,
+    "is_success": false,
+    "success": false,
+    "elapsed_steps": 1350,
+    "elapsed_s": 45.0,
+    "joint_limited": true,
+    "reason": "timeout"
+   },
+   "example": "lift-timeout"
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "seed": 7047,
+ "task": "lift",
+ "steps": 114,
+ "success": true,
+ "terminated": true,
+ "truncated": false,
+ "initial_xy_yaw": {
+  "red": [
+   0.19100186522526819,
+   -0.03332342448752683,
+   0.45227615488026895
+  ]
+ },
+ "final": {
+  "bottom_m": {
+   "red": 0.05029501020908356
+  },
+  "positions_m": {
+   "red": [
+    0.17954343557357788,
+    -0.03656235709786415,
+    0.06546831130981445
+   ]
+  },
+  "grasped_by": {
+   "red": [
+    "right_arm"
+   ]
+  },
+  "gripping": {
+   "red": [
+    "right_arm"
+   ]
+  },
+  "released": false,
+  "quiet": false,
+  "stable_frames": 1,
+  "is_success": true,
+  "success": true,
+  "elapsed_steps": 114,
+  "elapsed_s": 3.8,
+  "joint_limited": false,
+  "reason": "success"
+ },
+ "highest_bottom_m": {
+  "red": 0.05029501020908356
+ },
+ "gym_clipped_steps": 0,
+ "urdf_limited_steps": 0,
+ "policy_end_step": null,
+ "queries": 14,
+ "distinct_views": 14,
+ "initial_estimate": [
+  [
+   190.87437438964844,
+   -33.33427047729492,
+   24.377700805664062
+  ]
+ ],
+ "final_estimate": [
+  [
+   190.8268280029297,
+   -33.33009338378906,
+   24.26535415649414
+  ]
+ ],
+ "max_visual_update": [
+  [
+   0.6661376953125,
+   0.6534385681152344,
+   5.280429840087891
+  ]
+ ],
+ "inference_ms": [
+  4.52679999943939,
+  5.593290000433626,
+  5.741698001111217
+ ],
+ "wall_s": 0.751
+}

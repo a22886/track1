@@ -22,7 +22,10 @@ class Policy:
             module.DummyPolicyConfig(policy_type="dual_arm" if dual else "single_arm")
         )
         self.policy.reset()
-        self.policy.enable_normalized()
+        # Match TA v2 for policies that already return native normalized targets.
+        enable = getattr(self.policy, "enable_normalized", None)
+        if callable(enable):
+            enable()
         self.rows = iter(())
 
     def __call__(self, obs):

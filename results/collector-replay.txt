@@ -1,0 +1,3 @@
+lift {'replayed': 20, 'successes': 19}
+stack {'replayed': 20, 'successes': 14}
+sort {'replayed': 20, 'successes': 20}

@@ -1,0 +1,17 @@
+{
+  "05_ACT_Lift_Stack_Sort.py": "3bcd9e08bfad165f2e60b179a0eb3f72f3fdedeeb17bc6041ef352261bf5fc09",
+  "act.onnx": "7d8fb54fde9d0c289c0afcd39fb59718f3b3e150c0b359f8a83f9aeba0b9566e",
+  "normalization.json": "2e1b2d3311da93b27a02cfb76301c8a8622acd960c8e90c226157fa21d55f422",
+  "README.md": "4a80a93739dded1d0a2a9d68ddeb9f8e7224b54bff93886677618b025b9cb77a",
+  "rgb.onnx": "a2cb1a335cc0aa972255354098ec91bfe8c8fafa9b8247e6144061a837dec869",
+  "Team13_E2E.zip": "aaa99772271422542772107df575f6dd726d27138c65e4e7db5311fd6878e5da",
+  "v2": {
+    "arm_port_finder.py": "6b95cc1d23e41d09ef5345b1fcc01c9bbe688e9f07bd678d635ce1de8afc29a0",
+    "camera_monitor.py": "009c37f0cc7c6f3a08de70fe580b36a176af53259e86a1298e781c4c9ebbd90f",
+    "console_simulation.py": "bfd9e83adf682935a70d37eccaf5c59eddc95b049e618dcb2e3f6a2200d5d773",
+    "joint_units.py": "bd4c29e0b7de873a2c00310feeac654d97d191da37c175a3a2154e778f812dd3",
+    "lift_loop.py": "4e5748198a028aec516d70980af0013576fdea62ba79bea01bfce4ead2831135",
+    "policy_adapter.py": "e67445e51f00c5d1c1231a64d6e02c9653440e07e94e61dbbf26af4bea1a07fe",
+    "robot_console.py": "218c1a796b7f254f4075bfeef5be65754eacd90e8dd2f225d8795b42b0bf91ee"
+  }
+}

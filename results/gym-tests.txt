@@ -1,0 +1,14 @@
+test_benchmark_success (test_gym.Contract.test_benchmark_success) ... ok
+test_full_footprint_required (test_gym.Contract.test_full_footprint_required) ... ok
+test_gymnasium (test_gym.Contract.test_gymnasium) ... gymnasium/utils\env_checker.py:333: UserWarning: WARN: For Box action spaces, we recommend using a symmetric and normalized space (range=[-1, 1] or [0, 1]). See https://stable-baselines3.readthedocs.io/en/master/guide/rl_tips.html for more information.
+  logger.warn(
+ok
+test_idle_is_never_success (test_gym.Contract.test_idle_is_never_success) ... ok
+test_render_and_close (test_gym.Contract.test_render_and_close) ... ok
+test_repeat_and_timeout (test_gym.Contract.test_repeat_and_timeout) ... ok
+test_start_distribution (test_gym.Contract.test_start_distribution) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 36.949s
+
+OK

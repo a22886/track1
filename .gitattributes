@@ -1,0 +1,15 @@
+# Preserve the bytes used in the published simulation manifest.
+Track1/**/*.py text eol=lf
+Track1/RestoreKit/vision_net.py -text
+experiments/*.py text eol=lf
+sim_policy/*.py text eol=lf
+sim_policy/*.npz binary
+sim_policy/*.json text eol=lf
+results/**/*.npz binary
+results/**/*.json text eol=lf
+results/*.csv text eol=lf
+results/*.txt text eol=lf
+reports/*.json text eol=lf
+/*.md text eol=lf
+/.gitignore text eol=lf
+/.gitattributes text eol=lf

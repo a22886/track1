@@ -1,0 +1,290 @@
+{
+  "collector": {
+    "lift": {
+      "episodes": 20,
+      "wins": 19,
+      "rate": 0.95,
+      "steps": 3552,
+      "median_success_s": 3.867,
+      "timeout_seeds": [
+        111
+      ],
+      "limited_episodes": 8
+    },
+    "stack": {
+      "episodes": 20,
+      "wins": 14,
+      "rate": 0.7,
+      "steps": 11870,
+      "median_success_s": 8.967,
+      "timeout_seeds": [
+        104,
+        107,
+        109,
+        111,
+        112,
+        113
+      ],
+      "limited_episodes": 13
+    },
+    "sort": {
+      "episodes": 20,
+      "wins": 20,
+      "rate": 1.0,
+      "steps": 12299,
+      "median_success_s": 20.417,
+      "timeout_seeds": [],
+      "limited_episodes": 1
+    }
+  },
+  "policy": {
+    "lift": {
+      "episodes": 50,
+      "wins": 50,
+      "rate": 1.0,
+      "steps": 5749,
+      "median_success_s": 3.817,
+      "timeout_seeds": [],
+      "limited_episodes": 12,
+      "median_queries": 14.0,
+      "median_distinct_views": 14.0
+    },
+    "stack": {
+      "episodes": 50,
+      "wins": 47,
+      "rate": 0.94,
+      "steps": 16679,
+      "median_success_s": 8.933,
+      "timeout_seeds": [
+        7029,
+        7036,
+        7046
+      ],
+      "limited_episodes": 33,
+      "median_queries": 29.0,
+      "median_distinct_views": 29.0
+    },
+    "sort": {
+      "episodes": 50,
+      "wins": 49,
+      "rate": 0.98,
+      "steps": 31470,
+      "median_success_s": 20.467,
+      "timeout_seeds": [
+        7006
+      ],
+      "limited_episodes": 9,
+      "median_queries": 65.0,
+      "median_distinct_views": 65.0
+    }
+  },
+  "same": {
+    "lift": {
+      "episodes": 20,
+      "wins": 20,
+      "rate": 1.0,
+      "steps": 2320,
+      "median_success_s": 3.867,
+      "timeout_seeds": [],
+      "limited_episodes": 8,
+      "median_queries": 15.0,
+      "median_distinct_views": 15.0
+    },
+    "stack": {
+      "episodes": 20,
+      "wins": 20,
+      "rate": 1.0,
+      "steps": 5389,
+      "median_success_s": 8.967,
+      "timeout_seeds": [],
+      "limited_episodes": 14,
+      "median_queries": 29.0,
+      "median_distinct_views": 29.0
+    },
+    "sort": {
+      "episodes": 20,
+      "wins": 20,
+      "rate": 1.0,
+      "steps": 12300,
+      "median_success_s": 20.433,
+      "timeout_seeds": [],
+      "limited_episodes": 2,
+      "median_queries": 65.0,
+      "median_distinct_views": 65.0
+    }
+  },
+  "still": {
+    "lift": {
+      "episodes": 20,
+      "wins": 20,
+      "rate": 1.0,
+      "steps": 2319,
+      "median_success_s": 3.867,
+      "timeout_seeds": [],
+      "limited_episodes": 8,
+      "median_queries": 15.0,
+      "median_distinct_views": 1.0
+    },
+    "stack": {
+      "episodes": 20,
+      "wins": 20,
+      "rate": 1.0,
+      "steps": 5389,
+      "median_success_s": 8.967,
+      "timeout_seeds": [],
+      "limited_episodes": 14,
+      "median_queries": 29.0,
+      "median_distinct_views": 1.0
+    },
+    "sort": {
+      "episodes": 20,
+      "wins": 20,
+      "rate": 1.0,
+      "steps": 12300,
+      "median_success_s": 20.433,
+      "timeout_seeds": [],
+      "limited_episodes": 2,
+      "median_queries": 65.0,
+      "median_distinct_views": 1.0
+    }
+  },
+  "act": {
+    "lift": {
+      "episodes": 20,
+      "wins": 0,
+      "rate": 0.0,
+      "steps": 27000,
+      "median_success_s": null,
+      "timeout_seeds": [
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119
+      ],
+      "limited_episodes": 10
+    },
+    "stack": {
+      "episodes": 20,
+      "wins": 0,
+      "rate": 0.0,
+      "steps": 27000,
+      "median_success_s": null,
+      "timeout_seeds": [
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119
+      ],
+      "limited_episodes": 6
+    },
+    "sort": {
+      "episodes": 20,
+      "wins": 0,
+      "rate": 0.0,
+      "steps": 27000,
+      "median_success_s": null,
+      "timeout_seeds": [
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119
+      ],
+      "limited_episodes": 20
+    }
+  },
+  "full": {
+    "lift": {
+      "episodes": 1,
+      "wins": 1,
+      "rate": 1.0,
+      "steps": 114,
+      "median_success_s": 3.8,
+      "timeout_seeds": [],
+      "limited_episodes": 0
+    },
+    "stack": {
+      "episodes": 1,
+      "wins": 1,
+      "rate": 1.0,
+      "steps": 268,
+      "median_success_s": 8.933,
+      "timeout_seeds": [],
+      "limited_episodes": 0
+    },
+    "sort": {
+      "episodes": 1,
+      "wins": 1,
+      "rate": 1.0,
+      "steps": 618,
+      "median_success_s": 20.6,
+      "timeout_seeds": [],
+      "limited_episodes": 0
+    }
+  },
+  "frozen_rgb_comparison": {
+    "lift": {
+      "episodes": 20,
+      "changed": 20,
+      "median_max_abs_delta": 0.517892450094223
+    },
+    "stack": {
+      "episodes": 20,
+      "changed": 20,
+      "median_max_abs_delta": 0.6146793365478516
+    },
+    "sort": {
+      "episodes": 20,
+      "changed": 20,
+      "median_max_abs_delta": 0.021811485290527344
+    }
+  },
+  "physical_robot_success": null
+}
