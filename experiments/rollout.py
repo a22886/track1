@@ -20,7 +20,7 @@ from physics_eval import ROOT, dump, track1_gym, load_file
 
 def fingerprint(scripts):
     result = {}
-    for d in ["sim_policy", "Track1", "simulation/track1_gym"]:
+    for d in ["sim_policy", "src", "simulation/track1_gym"]:
         for f in sorted((ROOT / d).rglob("*")):
             if f.suffix in (".py", ".npz", ".urdf", ".stl") and "convex" not in f.name:
                 result[f.relative_to(ROOT).as_posix()] = hashlib.sha256(

@@ -10,7 +10,7 @@ import track1_gym
 from track1_gym.policy import benchmark_policy, load_file, Policy
 
 DEFAULT = (
-    Path(__file__).resolve().parents[1] / "Track1" / "Tasks" / "02_RL_All_Tasks.py"
+    Path(__file__).resolve().parents[1] / "src" / "Tasks" / "02_RL_All_Tasks.py"
 )
 
 

@@ -2,7 +2,7 @@
 
 [演示视频 · 40 秒](https://github.com/a22886/track1/releases/download/track1-basic-20261229/SO101-Basics.mp4) · [实验报告 PDF](https://github.com/a22886/track1/releases/download/track1-basic-20261229/SO101-experiments.pdf) · [完整复现包](https://github.com/a22886/track1/releases/download/track1-basic-20261229/Track1-Basic.zip) · [发布页](https://github.com/a22886/track1/releases/tag/track1-basic-20261229)
 
-这个仓库包含三个 Gymnasium 环境、仿真策略及其权重、60 局采集轨迹和 150 局独立评测轨迹。只需下载仓库即可运行三个任务，无需真机或现场摄像头。
+这个仓库包含三个 Gymnasium 环境、仿真策略及其权重、60 局采集轨迹和 150 局独立评测轨迹。基础策略源码位于 [src](src)，四个基线入口位于 [src/Tasks](src/Tasks)。运行三个任务无需真机或现场摄像头。
 
 | 任务 | 环境 ID | 采集成功 | 独立评测成功 | 成功局时间中位数 |
 |---|---|---:|---:|---:|
@@ -42,8 +42,8 @@ python experiments/rollout.py --seed 7000 --episodes 50 --out scratch/eval
 | 内容 | 文件 |
 |---|---|
 | 环境定义与场景 | [环境注册](simulation/track1_gym/__init__.py) · [reset 和 step](simulation/track1_gym/env.py) · [物理场景](simulation/track1_gym/world.py) · [成功条件](simulation/track1_gym/goals.py) |
-| 轨迹采集 | [02 采集基线](Track1/Tasks/02_RL_All_Tasks.py) · [任务索引](baseline-index.md) · [场景参数和复现说明](simulation/README.md) · [采集轨迹](simulation/evaluation/trajectories) |
-| 仿真策略 | [06 入口](sim_policy/06_Gym_RGB_Q.py) · [颜色矩](sim_policy/measure.py) · [姿态回归和融合](sim_policy/vision.py) · [Q 网络](Track1/RestoreKit/skill_q.py) |
+| 轨迹采集 | [02 采集基线](src/Tasks/02_RL_All_Tasks.py) · [任务索引](baseline-index.md) · [场景参数和复现说明](simulation/README.md) · [采集轨迹](simulation/evaluation/trajectories) |
+| 仿真策略 | [06 入口](sim_policy/06_Gym_RGB_Q.py) · [颜色矩](sim_policy/measure.py) · [姿态回归和融合](sim_policy/vision.py) · [Q 网络](src/RestoreKit/skill_q.py) |
 | 评测和回放 | [按段读取前视图](experiments/rollout.py) · [每步渲染全部相机](experiments/physics_eval.py) · [逐步回放核验](experiments/verify.py) |
 | 实验记录 | [逐局 JSON 和 NPZ](results/policy) · [汇总 JSON](results/summary.json) · [全部对照 CSV](results/episodes.csv) · [回放核验结果](results/verified.json) |
 
@@ -63,7 +63,7 @@ python experiments/collect_vision.py --teacher scratch/teacher/trajectories --ou
 python experiments/fit_vision.py --samples scratch/features --task both --out scratch/heads
 ```
 
-[完整复现包](https://github.com/a22886/track1/releases/download/track1-basic-20261229/Track1-Basic.zip) 包含训练特征、对照实验轨迹、真实示范学习的独立检查点及其离线接口记录。大文件单独下载，保留仓库的快速克隆。压缩包与仓库的 `physics_eval.py` 默认入口不同，明确指定 `--policy sim_policy/06_Gym_RGB_Q.py` 即可测试仿真策略。完整包内有独立的 README 和 [SHA-256 校验文件](https://github.com/a22886/track1/releases/download/track1-basic-20261229/Track1-Basic.sha256)。
+[完整复现包](https://github.com/a22886/track1/releases/download/track1-basic-20261229/Track1-Basic.zip) 包含训练特征、对照实验轨迹、真实示范学习的独立检查点及其离线接口记录。已发布的压缩包保留发布时的目录名 `Track1`，当前分支使用 `src`。压缩包与仓库的 `physics_eval.py` 默认入口不同，明确指定 `--policy sim_policy/06_Gym_RGB_Q.py` 即可测试仿真策略。完整包内有独立的 README 和 [SHA-256 校验文件](https://github.com/a22886/track1/releases/download/track1-basic-20261229/Track1-Basic.sha256)。
 
 [演示生成脚本](experiments/demo.py) 会重放三条 7000 号轨迹，核验取图摘要和积木位置。需要 Pillow、FFmpeg 和中文字体。Windows 默认使用微软雅黑，其他平台可通过环境变量 `BASIC_FONT` 与 `BASIC_FONT_BOLD` 指定字体路径。
 

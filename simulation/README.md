@@ -14,7 +14,7 @@
 
 ## 安装与测试
 
-在独立 Python 虚拟环境中，从仓库根目录执行。安装包已含 URDF 和网格。测试和策略评测请保留相邻的 [Track1 目录](../Track1)，单独使用环境或回放无需真机策略。
+在独立 Python 虚拟环境中，从仓库根目录执行。安装包已含 URDF 和网格。测试和策略评测请保留相邻的 [src 目录](../src)，单独使用环境或回放无需真机策略。
 
 ```bash
 cd simulation
@@ -78,7 +78,7 @@ python evaluate.py --full-rgb --episodes 1 --seed 100 --out runs/rgb
 python evaluate.py --task sort --mode raw --episodes 20 --seed 100 --out runs/raw
 ```
 
-- [评测脚本](evaluate.py)逐步执行 [02_RL_All_Tasks.py](../Track1/Tasks/02_RL_All_Tasks.py) 的动作段，直至成功或超时。该策略读起始前视图、任务文字和关节状态进行规划。基准模式复用起始前视图，每步更新关节和物理状态。`--full-rgb` 改为每步渲染所有相机。`--mode idle` 用于保持初始姿态的负对照。
+- [评测脚本](evaluate.py)逐步执行 [02_RL_All_Tasks.py](../src/Tasks/02_RL_All_Tasks.py) 的动作段，直至成功或超时。该策略读起始前视图、任务文字和关节状态进行规划。基准模式复用起始前视图，每步更新关节和物理状态。`--full-rgb` 改为每步渲染所有相机。`--mode idle` 用于保持初始姿态的负对照。
 - Sort 的原策略使用 300 mm 双臂间距。[仿真适配器](track1_gym/policy.py)只在计算左臂抓放点时将 Y 坐标减去 62 mm，使其与当前场景的 362 mm 间距一致。右臂、网络和物理模型保持原样。`--mode raw` 可跳过该换算。[同种子原入口对照](evaluation/raw/sort.json)为 0/20，20 局均未夹起绿块，其中 19 局红块进入正确区域。这个结果仅适用于当前仿真几何，不能推断真机表现。
 - 主评测固定使用 100 至 119 共 20 个种子，三项各跑 20 局，合计 27,721 步，53 局成功，7 局超时，无策略异常。Lift、Stack、Sort 分别有 8、13、1 局至少一次触及 URDF 限位，实际次数可在逐局 JSON 的 `limited_steps` 中查看。成功与失败都已保留。
 - [60 份轨迹](evaluation/trajectories)每个 NPZ 含种子、T 个关节动作、T+1 个关节状态、T 个奖励、最终 terminated 与 truncated 标志。图像不写入轨迹，可用种子和动作重新渲染。[回放](replay.py)逐步重新执行，核对关节状态、奖励、结束时刻、终止原因和最终方块位置（绝对容差 0.01 mm）。自行运行 `--traces` 先保存动作，随后用回放的 `--out` 导出完整状态。

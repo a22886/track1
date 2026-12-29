@@ -23,7 +23,7 @@ def load(name, file, folder=None):
 
 
 vision = load("vision", HERE / "vision.py", [str(HERE)])
-api = load("actor", HERE.parent / "Track1" / "Lower" / "policy_rl_relaxed.py")
+api = load("actor", HERE.parent / "src" / "Lower" / "policy_rl_relaxed.py")
 p = api.poses
 DummyPolicyConfig = api.DummyPolicyConfig
 

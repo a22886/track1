@@ -1,6 +1,6 @@
 # Preserve the bytes used in the published simulation manifest.
-Track1/**/*.py text eol=lf
-Track1/RestoreKit/vision_net.py -text
+src/**/*.py text eol=lf
+src/RestoreKit/vision_net.py -text
 experiments/*.py text eol=lf
 sim_policy/*.py text eol=lf
 sim_policy/*.npz binary

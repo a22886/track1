@@ -133,7 +133,7 @@ class Contract(unittest.TestCase):
         self.assertFalse(inside(m, ZONES["green"]))
 
     def test_benchmark_success(self):
-        entry = Path(__file__).resolve().parents[2] / "Track1/Tasks/02_RL_All_Tasks.py"
+        entry = Path(__file__).resolve().parents[2] / "src/Tasks/02_RL_All_Tasks.py"
         api = load_file(entry)
         for task, name in IDS.items():
             with gym.make(name, obs_mode="proprio", render_mode="rgb_array") as env:
