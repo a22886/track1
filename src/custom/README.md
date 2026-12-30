@@ -1,10 +1,14 @@
 # 自定义任务 · 看照片复原积木
 
+[下载六块复原演示 · 75 秒 · 1080p](https://github.com/a22886/track1/releases/download/photo-restore-v1/SO101-Photo-Restoration-v2.mp4) · [GitHub 发布页](https://github.com/a22886/track1/releases/tag/photo-restore-v1)
+
+**视频导览**　开场展示目标、打乱后的桌面与训练曲线。00:13 开始六次抓放，00:46 回看最后一块的抓取与旋转，00:50 展示等待、闭爪、抬升的下层决策，01:10 对照复原结果。[这局的仿真位姿](Lower/poses.npz)与[指令记录](Lower/decisions.json)已一同保存。
+
 给机械臂看一张目标照片，把桌面上的 **3～6 块不同颜色的积木**打乱，再让它根据当前画面把积木放回目标位置。除了平移，还需要判断谁叠在谁上面、何时先拆塔腾位置、怎样把顶面的字母或数字转回原来的方向。目标位置采用桌面连续坐标。
 
 | 目标照片 | 打乱后 | 仿真复原结果 |
 | --- | --- | --- |
-| ![目标](Direct/goal.png) | ![打乱](Direct/shuffled.png) | ![复原](Direct/finish.png) |
+| ![目标](Direct/goal.png) | ![打乱](Direct/shuffled.png) | ![复原](Lower/finish.png) |
 
 ## 怎么运行
 
@@ -47,6 +51,33 @@ python RestoreKit/restore_console.py --console /path/to/robot_console --simulate
 演示中的宽间距六块场景分三轮完成六次搬运，最大位置误差 **3.495 mm**，可见印字的最大方向误差 **1.694°**。下层作出 360 次决策，生成 2,309 帧控制指令。三轮合计超过单轮 45 秒，视频对部分过程做了加速。
 
 单独评估上层时，2～6 块各测 512 局，最终 PPO 在简化环境中完成 2,133/2,560 局。该指标只衡量指令规划，不涵盖真实抓放。[分块数结果](Direct/evaluation.json)
+
+## 复现训练
+
+在 `src/custom` 下使用装有 PyTorch、NumPy、Pillow 和 OpenCV 的环境。原实验使用 PyTorch 2.10.0。下面的命令把新结果放入 `runs/`，不覆盖随仓库发布的权重。PPO 训练要求输出目录尚不存在。
+
+```bash
+# 直接评估已发布的四个上层检查点，无需重训
+python direct_eval.py Direct/0000.npz Direct/0300.npz Direct/0750.npz RestoreKit/actor.npz --out evaluation.json
+
+# 上层先学习搬运，再按前视相机的观测概率微调
+python direct_train.py --out runs/stage1 --seed 11652 --steps 750 --device cpu --batch 192 --towers --lr .0026 --n 10
+python direct_train.py --out runs/stage2 --seed 97175 --steps 400 --device cpu --batch 192 --n 10 --lr .0014 --resume runs/stage1/0750.npz --visibility Direct/visibility.json
+
+# 下层独立进行 Q 学习和蒸馏
+python train_skill_q.py --out runs/lower
+```
+
+重训得到的上层文件是 `runs/stage2/0400.npz`，下层是 `runs/lower/skill.npz`。上层微调使用已发布的 [108 个临时落点观测统计](Direct/visibility.json)。可按 [第一阶段曲线](Direct/progress.csv)、[微调曲线](Direct/finetune.csv) 和 [Q 表](Lower/critic.npz) 核对训练过程。
+
+视觉训练需要 [字体列表](vision_data.py#L13-L32) 中的本机字体，默认从 `C:/Windows/Fonts` 读取。其他环境请把 `TRACK1_FONTS` 设为包含相应字体文件的目录。只跑离线单测无需这些字体。
+
+```bash
+python vision_data.py runs/cache --train 40000 --val 4000 --seed 271217
+python vision_train.py runs/cache --out runs/vision --epochs 18 --seed 20261217
+```
+
+视觉导出文件为 `runs/vision/vision.npz`。训练日志包含原随机种子和超参数，跨设备或库版本重训时结果可能有差异。
 
 ## 交接时先看这里
 
