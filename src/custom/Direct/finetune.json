@@ -1,0 +1,24 @@
+{
+  "settings": {
+    "out": "stage2",
+    "seed": 97175,
+    "steps": 400,
+    "batch": 192,
+    "lr": 0.0014,
+    "epoch": 3,
+    "n": 10,
+    "resume": "stage1/0750.npz",
+    "device": "cpu",
+    "towers": false,
+    "visibility": "Direct\\visibility.json"
+  },
+  "model": "ActorCritic(\n  (obj): Sequential(\n    (0): Linear(in_features=30, out_features=64, bias=True)\n    (1): SiLU()\n    (2): Linear(in_features=64, out_features=48, bias=True)\n  )\n  (local): Sequential(\n    (0): Linear(in_features=96, out_features=64, bias=True)\n    (1): SiLU()\n    (2): Linear(in_features=64, out_features=3, bias=True)\n  )\n  (global_head): Sequential(\n    (0): Linear(in_features=52, out_features=64, bias=True)\n    (1): SiLU()\n    (2): Linear(in_features=64, out_features=4, bias=True)\n  )\n  (critic): Sequential(\n    (0): Linear(in_features=52, out_features=96, bias=True)\n    (1): SiLU()\n    (2): Linear(in_features=96, out_features=64, bias=True)\n    (3): SiLU()\n    (4): Linear(in_features=64, out_features=1, bias=True)\n  )\n  (xy): Sequential(\n    (0): Linear(in_features=12, out_features=16, bias=True)\n    (1): SiLU()\n    (2): Linear(in_features=16, out_features=1, bias=True)\n  )\n)",
+  "torch": "2.10.0+cu126",
+  "device": "cpu",
+  "params": 26745,
+  "gamma": 0.97,
+  "gae": 0.94,
+  "clip": 0.2,
+  "optimizer": "AdamW",
+  "minibatches": 4
+}

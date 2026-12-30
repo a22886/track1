@@ -1,0 +1,25 @@
+{
+  "seed": 459791,
+  "shape": {
+    "n": 4000,
+    "xy_mm": 0.3014264702796936,
+    "level_acc": 0.99525,
+    "top_deg": 0.3566597104072571,
+    "covered_deg": 1.940918207168579
+  },
+  "pair": {
+    "n": 4000,
+    "valid": 3414,
+    "fonts": [
+      "GOTHICB",
+      "cambriab",
+      "trebucbi"
+    ],
+    "top1": 0.97575,
+    "valid_acc": 0.9809607498535442,
+    "confident": 3313,
+    "correct_confident": 3274,
+    "wrong_confident": 39,
+    "rejected_negative": 568
+  }
+}

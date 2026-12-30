@@ -1,0 +1,167 @@
+{
+  "trials_per_size": 512,
+  "seed_base": 804213,
+  "limit": 31,
+  "models": {
+    "0000.npz": {
+      "sha256": "2f1047a0aeb087a201fe45a7a1fe06b04207c1044acb58a094931e0720655852",
+      "sizes": {
+        "2": {
+          "success": 0,
+          "invalid": 512,
+          "invisible": 0,
+          "timeout": 0,
+          "max_logit_error": 8.940696716308594e-08
+        },
+        "3": {
+          "success": 0,
+          "invalid": 512,
+          "invisible": 0,
+          "timeout": 0,
+          "max_logit_error": 8.940696716308594e-08
+        },
+        "4": {
+          "success": 0,
+          "invalid": 512,
+          "invisible": 0,
+          "timeout": 0,
+          "max_logit_error": 5.960464477539063e-08
+        },
+        "5": {
+          "success": 0,
+          "invalid": 512,
+          "invisible": 0,
+          "timeout": 0,
+          "max_logit_error": 5.960464477539063e-08
+        },
+        "6": {
+          "success": 0,
+          "invalid": 512,
+          "invisible": 0,
+          "timeout": 0,
+          "max_logit_error": 5.960464477539063e-08
+        }
+      }
+    },
+    "0300.npz": {
+      "sha256": "e5d5b496c3d53b2036da5b24b45ab06902d9eab652159c936330962d7d77761e",
+      "sizes": {
+        "2": {
+          "success": 489,
+          "invalid": 1,
+          "invisible": 16,
+          "timeout": 6,
+          "max_logit_error": 1.33514404296875e-05
+        },
+        "3": {
+          "success": 423,
+          "invalid": 7,
+          "invisible": 61,
+          "timeout": 21,
+          "max_logit_error": 1.33514404296875e-05
+        },
+        "4": {
+          "success": 389,
+          "invalid": 17,
+          "invisible": 82,
+          "timeout": 24,
+          "max_logit_error": 1.71661376953125e-05
+        },
+        "5": {
+          "success": 311,
+          "invalid": 29,
+          "invisible": 124,
+          "timeout": 48,
+          "max_logit_error": 1.52587890625e-05
+        },
+        "6": {
+          "success": 202,
+          "invalid": 96,
+          "invisible": 145,
+          "timeout": 69,
+          "max_logit_error": 1.9073486328125e-05
+        }
+      }
+    },
+    "0750.npz": {
+      "sha256": "a765ee9279e9c2eb464ded9729fdb716f50edec4c5e148a901825fb1dc647c5f",
+      "sizes": {
+        "2": {
+          "success": 413,
+          "invalid": 0,
+          "invisible": 99,
+          "timeout": 0,
+          "max_logit_error": 1.9073486328125e-05
+        },
+        "3": {
+          "success": 364,
+          "invalid": 4,
+          "invisible": 141,
+          "timeout": 3,
+          "max_logit_error": 2.09808349609375e-05
+        },
+        "4": {
+          "success": 338,
+          "invalid": 5,
+          "invisible": 162,
+          "timeout": 7,
+          "max_logit_error": 2.288818359375e-05
+        },
+        "5": {
+          "success": 285,
+          "invalid": 13,
+          "invisible": 202,
+          "timeout": 12,
+          "max_logit_error": 2.288818359375e-05
+        },
+        "6": {
+          "success": 237,
+          "invalid": 36,
+          "invisible": 213,
+          "timeout": 26,
+          "max_logit_error": 2.6702880859375e-05
+        }
+      }
+    },
+    "0400.npz": {
+      "sha256": "9bc744b9dc120b6ca8147494df700e979e68231f2878c54811751d46a8f5943c",
+      "sizes": {
+        "2": {
+          "success": 498,
+          "invalid": 2,
+          "invisible": 0,
+          "timeout": 12,
+          "max_logit_error": 1.9073486328125e-05
+        },
+        "3": {
+          "success": 483,
+          "invalid": 11,
+          "invisible": 0,
+          "timeout": 18,
+          "max_logit_error": 2.288818359375e-05
+        },
+        "4": {
+          "success": 450,
+          "invalid": 17,
+          "invisible": 2,
+          "timeout": 43,
+          "max_logit_error": 2.288818359375e-05
+        },
+        "5": {
+          "success": 401,
+          "invalid": 42,
+          "invisible": 7,
+          "timeout": 62,
+          "max_logit_error": 2.288818359375e-05
+        },
+        "6": {
+          "success": 301,
+          "invalid": 112,
+          "invisible": 16,
+          "timeout": 83,
+          "max_logit_error": 3.0517578125e-05
+        }
+      }
+    }
+  }
+}

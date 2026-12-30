@@ -1,0 +1,1068 @@
+[
+  {
+    "case": "trio",
+    "success": true,
+    "visible_mark_deg": {
+      "G": 1.019,
+      "B": 0.781
+    },
+    "commands": 1016,
+    "mm": [
+      1.038,
+      1.933,
+      2.384
+    ],
+    "degrees": [
+      1.85,
+      1.019,
+      0.781
+    ],
+    "letters": true,
+    "noise": "mild",
+    "seed": 67243,
+    "stable": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "console_home": true,
+    "novel": true,
+    "source": [
+      [
+        189.65216555008774,
+        -40.06853790469056,
+        0.0
+      ],
+      [
+        207.04734980130928,
+        106.8557739521037,
+        0.0
+      ],
+      [
+        212.49785012959157,
+        225.68104550646532,
+        0.0
+      ]
+    ],
+    "target": [
+      [
+        199.72084018280245,
+        28.46122416008541,
+        0.0
+      ],
+      [
+        199.72084018280245,
+        28.46122416008541,
+        1.0
+      ],
+      [
+        205.6143001482046,
+        299.487098348378,
+        0.0
+      ]
+    ],
+    "source_yaw": [
+      -30.028136339554514,
+      13.191243197212666,
+      30.471158938359086
+    ],
+    "target_yaw": [
+      -3.530767773079548,
+      134.41359593937545,
+      -13.327856986681674
+    ],
+    "actions": [
+      [
+        "PICK RIGHT R",
+        "PLACE_GOAL",
+        "RELEASE"
+      ],
+      [
+        "PICK LEFT B",
+        "PLACE_GOAL",
+        "RELEASE"
+      ],
+      [
+        "PICK RIGHT G",
+        "STACK R",
+        "RELEASE"
+      ]
+    ],
+    "end": {
+      "event": "RESTORED",
+      "tick": 348,
+      "transfers": 1
+    }
+  },
+  {
+    "case": "four",
+    "success": true,
+    "visible_mark_deg": {
+      "G": 0.543,
+      "Y": 0.389
+    },
+    "commands": 1356,
+    "mm": [
+      1.378,
+      2.539,
+      0.55,
+      1.477
+    ],
+    "degrees": [
+      1.216,
+      0.543,
+      0.412,
+      0.389
+    ],
+    "letters": true,
+    "noise": "mild",
+    "seed": 67243,
+    "stable": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "console_home": true,
+    "novel": true,
+    "source": [
+      [
+        189.65216555008774,
+        -40.06853790469056,
+        0.0
+      ],
+      [
+        206.49785012959157,
+        104.68104550646531,
+        0.0
+      ],
+      [
+        208.72084018280245,
+        202.4612241600854,
+        0.0
+      ],
+      [
+        203.04734980130928,
+        346.85577395210373,
+        0.0
+      ]
+    ],
+    "target": [
+      [
+        201.6143001482046,
+        29.487098348378026,
+        0.0
+      ],
+      [
+        201.6143001482046,
+        29.487098348378026,
+        1.0
+      ],
+      [
+        200.27365585447663,
+        275.5105327988054,
+        0.0
+      ],
+      [
+        200.27365585447663,
+        275.5105327988054,
+        1.0
+      ]
+    ],
+    "source_yaw": [
+      -32.52884106164091,
+      7.880770931407194,
+      36.315861929271364,
+      -14.21583315112862
+    ],
+    "target_yaw": [
+      -4.458625679692595,
+      134.18784745167355,
+      -19.185139847150694,
+      28.83035498315756
+    ],
+    "actions": [
+      [
+        "PICK RIGHT R",
+        "PLACE_GOAL",
+        "RELEASE"
+      ],
+      [
+        "PICK LEFT B",
+        "PLACE_GOAL",
+        "RELEASE"
+      ],
+      [
+        "PICK LEFT Y",
+        "STACK B",
+        "RELEASE"
+      ],
+      [
+        "PICK RIGHT G",
+        "STACK R",
+        "RELEASE"
+      ]
+    ],
+    "end": {
+      "event": "RESTORED",
+      "tick": 688,
+      "transfers": 2
+    }
+  },
+  {
+    "case": "five",
+    "success": true,
+    "visible_mark_deg": {
+      "G": 0.406,
+      "Y": 1.067,
+      "P": 1.01
+    },
+    "commands": 3032,
+    "mm": [
+      1.28,
+      2.351,
+      1.713,
+      2.817,
+      1.888
+    ],
+    "degrees": [
+      1.184,
+      0.406,
+      0.063,
+      1.067,
+      1.01
+    ],
+    "letters": true,
+    "noise": "mild",
+    "seed": 67243,
+    "stable": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "console_home": true,
+    "novel": true,
+    "source": [
+      [
+        193.04734980130928,
+        -40.1442260478963,
+        0.0
+      ],
+      [
+        203.72084018280245,
+        103.46122416008541,
+        0.0
+      ],
+      [
+        210.6143001482046,
+        203.48709834837803,
+        0.0
+      ],
+      [
+        202.49785012959157,
+        344.6810455064653,
+        0.0
+      ],
+      [
+        137.65216555008774,
+        157.93146209530943,
+        0.0
+      ]
+    ],
+    "target": [
+      [
+        198.20192525929676,
+        28.234616113460227,
+        0.0
+      ],
+      [
+        198.20192525929676,
+        28.234616113460227,
+        1.0
+      ],
+      [
+        201.70679796968773,
+        275.33607150665915,
+        0.0
+      ],
+      [
+        201.70679796968773,
+        275.33607150665915,
+        1.0
+      ],
+      [
+        137.27365585447663,
+        156.51053279880543,
+        0.0
+      ]
+    ],
+    "source_yaw": [
+      -31.201729959641362,
+      11.052488693619136,
+      30.95067017832419,
+      -17.531252519649517,
+      2.2041909689051096
+    ],
+    "target_yaw": [
+      -4.413269656590309,
+      137.86445697541217,
+      -10.861699631636613,
+      27.31209710975075,
+      -8.597999151089462
+    ],
+    "actions": [
+      [
+        "PICK RIGHT R",
+        "PLACE_GOAL",
+        "RELEASE"
+      ],
+      [
+        "PICK LEFT P",
+        "PLACE_GOAL",
+        "RELEASE"
+      ],
+      [
+        "PICK RIGHT G",
+        "STACK R",
+        "RELEASE"
+      ],
+      [
+        "PICK LEFT B",
+        "PARK 260 273",
+        "RELEASE"
+      ],
+      [
+        "PICK LEFT B",
+        "PARK 234 195",
+        "RELEASE"
+      ],
+      [
+        "PICK LEFT Y",
+        "PARK 260 273",
+        "RELEASE"
+      ],
+      [
+        "PICK LEFT Y",
+        "PARK 234 377",
+        "RELEASE"
+      ],
+      [
+        "PICK LEFT B",
+        "PLACE_GOAL",
+        "RELEASE"
+      ],
+      [
+        "PICK LEFT Y",
+        "STACK B",
+        "RELEASE"
+      ]
+    ],
+    "end": {
+      "event": "RESTORED",
+      "tick": 334,
+      "transfers": 1
+    }
+  },
+  {
+    "case": "wide",
+    "success": true,
+    "visible_mark_deg": {
+      "G": 1.83,
+      "Y": 0.681,
+      "P": 1.214,
+      "C": 0.997
+    },
+    "commands": 2029,
+    "mm": [
+      1.865,
+      2.566,
+      1.249,
+      3.279,
+      1.553,
+      2.881
+    ],
+    "degrees": [
+      7.139,
+      1.83,
+      0.996,
+      0.681,
+      1.214,
+      0.997
+    ],
+    "letters": true,
+    "noise": "mild",
+    "seed": 67243,
+    "stable": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "console_home": true,
+    "novel": true,
+    "source": [
+      [
+        201.49785012959157,
+        -36.31895449353468,
+        0.0
+      ],
+      [
+        187.04734980130928,
+        108.8557739521037,
+        0.0
+      ],
+      [
+        203.72084018280245,
+        336.4612241600854,
+        0.0
+      ],
+      [
+        179.65216555008774,
+        199.93146209530943,
+        0.0
+      ],
+      [
+        245.6143001482046,
+        51.48709834837803,
+        0.0
+      ],
+      [
+        244.27365585447663,
+        257.5105327988054,
+        0.0
+      ]
+    ],
+    "target": [
+      [
+        163.20192525929676,
+        20.234616113460227,
+        0.0
+      ],
+      [
+        163.20192525929676,
+        20.234616113460227,
+        1.0
+      ],
+      [
+        165.70679796968773,
+        286.33607150665915,
+        0.0
+      ],
+      [
+        165.70679796968773,
+        286.33607150665915,
+        1.0
+      ],
+      [
+        244.40743007642465,
+        -34.08482250842122,
+        0.0
+      ],
+      [
+        242.7706871601537,
+        337.59392372583676,
+        0.0
+      ]
+    ],
+    "source_yaw": [
+      -20.79580903109489,
+      6.851185400644639,
+      40.341866471314205,
+      -11.338649570242715,
+      -7.302553371957462,
+      9.469000990395628
+    ],
+    "target_yaw": [
+      4.417066125847713,
+      137.65144108986908,
+      -18.621978488396508,
+      36.385059661980456,
+      -5.571169509856325,
+      18.633326237979013
+    ],
+    "actions": [
+      [
+        "PICK RIGHT R",
+        "PLACE_GOAL",
+        "RELEASE"
+      ],
+      [
+        "PICK LEFT B",
+        "PLACE_GOAL",
+        "RELEASE"
+      ],
+      [
+        "PICK LEFT C",
+        "PLACE_GOAL",
+        "RELEASE"
+      ],
+      [
+        "PICK RIGHT P",
+        "PLACE_GOAL",
+        "RELEASE"
+      ],
+      [
+        "PICK LEFT Y",
+        "STACK B",
+        "RELEASE"
+      ],
+      [
+        "PICK RIGHT G",
+        "STACK R",
+        "RELEASE"
+      ]
+    ],
+    "end": {
+      "event": "RESTORED",
+      "tick": 693,
+      "transfers": 2
+    }
+  },
+  {
+    "case": "swap",
+    "success": true,
+    "visible_mark_deg": {
+      "R": 0.088,
+      "B": 1.562
+    },
+    "commands": 1670,
+    "mm": [
+      3.05,
+      1.792,
+      0.746
+    ],
+    "degrees": [
+      0.088,
+      1.856,
+      1.562
+    ],
+    "letters": true,
+    "noise": "mild",
+    "seed": 67243,
+    "stable": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "console_home": true,
+    "novel": true,
+    "source": [
+      [
+        199.65216555008774,
+        31.931462095309442,
+        0.0
+      ],
+      [
+        199.65216555008774,
+        31.931462095309442,
+        1.0
+      ],
+      [
+        207.04734980130928,
+        301.85577395210373,
+        0.0
+      ]
+    ],
+    "target": [
+      [
+        202.49785012959157,
+        29.681045506465313,
+        1.0
+      ],
+      [
+        202.49785012959157,
+        29.681045506465313,
+        0.0
+      ],
+      [
+        203.72084018280245,
+        298.4612241600854,
+        0.0
+      ]
+    ],
+    "source_yaw": [
+      1.4333670124773796,
+      43.80322947954873,
+      -18.028136339554514
+    ],
+    "target_yaw": [
+      1.021065597610856,
+      129.40385051859352,
+      -17.530767773079546
+    ],
+    "actions": [
+      [
+        "PICK RIGHT G",
+        "PARK 182 143",
+        "RELEASE"
+      ],
+      [
+        "PICK RIGHT R",
+        "PARK 260 -39",
+        "RELEASE"
+      ],
+      [
+        "PICK RIGHT G",
+        "PLACE_GOAL",
+        "RELEASE"
+      ],
+      [
+        "PICK RIGHT R",
+        "STACK G",
+        "RELEASE"
+      ],
+      [
+        "PICK LEFT B",
+        "PLACE_GOAL",
+        "RELEASE"
+      ]
+    ],
+    "end": {
+      "event": "RESTORED",
+      "tick": 334,
+      "transfers": 1
+    }
+  },
+  {
+    "case": "mark",
+    "success": true,
+    "visible_mark_deg": {
+      "G": 0.019,
+      "B": 0.0
+    },
+    "commands": 668,
+    "mm": [
+      0.31,
+      1.874,
+      0.0
+    ],
+    "degrees": [
+      0.36,
+      0.019,
+      0.0
+    ],
+    "letters": true,
+    "noise": "mild",
+    "seed": 67243,
+    "stable": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "console_home": true,
+    "novel": true,
+    "source": [
+      [
+        202.49785012959157,
+        29.681045506465313,
+        0.0
+      ],
+      [
+        202.49785012959157,
+        29.681045506465313,
+        1.0
+      ],
+      [
+        203.72084018280245,
+        298.4612241600854,
+        0.0
+      ]
+    ],
+    "target": [
+      [
+        202.49785012959157,
+        29.681045506465313,
+        0.0
+      ],
+      [
+        202.49785012959157,
+        29.681045506465313,
+        1.0
+      ],
+      [
+        203.72084018280245,
+        298.4612241600854,
+        0.0
+      ]
+    ],
+    "source_yaw": [
+      0.0,
+      -45.0,
+      -14.0
+    ],
+    "target_yaw": [
+      0.0,
+      45.0,
+      -14.0
+    ],
+    "actions": [
+      [
+        "PICK RIGHT G",
+        "PARK 182 143",
+        "RELEASE"
+      ],
+      [
+        "PICK RIGHT G",
+        "STACK R",
+        "RELEASE"
+      ]
+    ],
+    "end": {
+      "event": "RESTORED",
+      "tick": 668,
+      "transfers": 2
+    }
+  },
+  {
+    "case": "six",
+    "success": false,
+    "visible_mark_deg": {
+      "G": 0.771,
+      "Y": 0.095,
+      "P": 0.044,
+      "C": 2.032
+    },
+    "commands": 2714,
+    "mm": [
+      1.445,
+      2.429,
+      69.969,
+      107.469,
+      1.624,
+      113.934
+    ],
+    "degrees": [
+      1.449,
+      0.771,
+      31.036,
+      0.095,
+      0.044,
+      2.032
+    ],
+    "letters": true,
+    "noise": "mild",
+    "seed": 67243,
+    "stable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "console_home": true,
+    "novel": true,
+    "source": [
+      [
+        192.49785012959157,
+        -42.31895449353468,
+        0.0
+      ],
+      [
+        205.6143001482046,
+        104.48709834837803,
+        0.0
+      ],
+      [
+        208.27365585447663,
+        204.51053279880543,
+        0.0
+      ],
+      [
+        199.72084018280245,
+        343.4612241600854,
+        0.0
+      ],
+      [
+        137.65216555008774,
+        157.93146209530943,
+        0.0
+      ],
+      [
+        153.04734980130928,
+        236.8557739521037,
+        0.0
+      ]
+    ],
+    "target": [
+      [
+        198.7706871601537,
+        29.593923725836774,
+        0.0
+      ],
+      [
+        198.7706871601537,
+        29.593923725836774,
+        1.0
+      ],
+      [
+        199.40743007642465,
+        273.9151774915788,
+        0.0
+      ],
+      [
+        199.40743007642465,
+        273.9151774915788,
+        1.0
+      ],
+      [
+        148.70679796968773,
+        132.33607150665915,
+        0.0
+      ],
+      [
+        144.20192525929676,
+        210.23461611346022,
+        0.0
+      ]
+    ],
+    "source_yaw": [
+      -20.79580903109489,
+      6.851185400644639,
+      40.341866471314205,
+      -11.338649570242715,
+      -7.302553371957462,
+      9.469000990395628
+    ],
+    "target_yaw": [
+      4.417066125847713,
+      137.65144108986908,
+      -18.621978488396508,
+      36.385059661980456,
+      -5.571169509856325,
+      18.633326237979013
+    ],
+    "actions": [
+      [
+        "PICK RIGHT R",
+        "PLACE_GOAL",
+        "RELEASE"
+      ],
+      [
+        "PICK RIGHT G",
+        "STACK R",
+        "RELEASE"
+      ],
+      [
+        "PICK LEFT P",
+        "PLACE_GOAL",
+        "RELEASE"
+      ],
+      [
+        "PICK LEFT Y",
+        "PARK 260 273",
+        "RELEASE"
+      ],
+      [
+        "PICK LEFT Y",
+        "PARK 234 377",
+        "RELEASE"
+      ],
+      [
+        "PICK LEFT C",
+        "PARK 260 273",
+        "RELEASE"
+      ],
+      [
+        "PICK LEFT C",
+        "PARK 156 325",
+        "RELEASE"
+      ],
+      [
+        "PICK LEFT P",
+        "PLACE_GOAL",
+        "RELEASE"
+      ]
+    ],
+    "end": {
+      "event": "HALTED",
+      "tick": 678,
+      "transfers": 2,
+      "error": "No visible progress. Verify grasp and registration."
+    }
+  }
+]

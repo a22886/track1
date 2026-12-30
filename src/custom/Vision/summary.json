@@ -1,0 +1,480 @@
+{
+  "passed": 25,
+  "model_sha256": "ec0567b0965521f2a048eaeb05ee42e14a0dda7c2894dd3ebfb97db00ca82785",
+  "image_seed": 806513,
+  "common_frames": 114,
+  "paired_frames": {
+    "classic": {
+      "xy": 1.1996211086379618,
+      "layer": 1.0,
+      "angle": 1.4408126268060129
+    },
+    "learned": {
+      "xy": 1.196942271632373,
+      "layer": 1.0,
+      "angle": 1.1179967113966323
+    }
+  },
+  "cases": [
+    {
+      "group": "clean",
+      "case": "five",
+      "passed": true,
+      "stable": 30,
+      "max_mm": 3.158,
+      "shape_err_deg": 1.341,
+      "visible_mark_deg": 1.341,
+      "seed": 9157,
+      "rounds": 2,
+      "picks": [
+        "B",
+        "R",
+        "Y",
+        "G"
+      ],
+      "path": "checks/clean/five/report.json"
+    },
+    {
+      "group": "clean",
+      "case": "four",
+      "passed": true,
+      "stable": 30,
+      "max_mm": 3.273,
+      "shape_err_deg": 0.683,
+      "visible_mark_deg": 0.442,
+      "seed": 9157,
+      "rounds": 2,
+      "picks": [
+        "B",
+        "R",
+        "G",
+        "Y"
+      ],
+      "path": "checks/clean/four/report.json"
+    },
+    {
+      "group": "clean",
+      "case": "mark",
+      "passed": true,
+      "stable": 30,
+      "max_mm": 1.511,
+      "shape_err_deg": 0.608,
+      "visible_mark_deg": 0.608,
+      "seed": 9157,
+      "rounds": 1,
+      "picks": [
+        "G"
+      ],
+      "path": "checks/clean/mark/report.json"
+    },
+    {
+      "group": "clean",
+      "case": "six",
+      "passed": true,
+      "stable": 30,
+      "max_mm": 3.275,
+      "shape_err_deg": 1.352,
+      "visible_mark_deg": 1.352,
+      "seed": 9157,
+      "rounds": 4,
+      "picks": [
+        "R",
+        "G",
+        "P",
+        "B",
+        "C",
+        "B",
+        "Y"
+      ],
+      "path": "checks/clean/six/report.json"
+    },
+    {
+      "group": "clean",
+      "case": "swap",
+      "passed": true,
+      "stable": 30,
+      "max_mm": 2.071,
+      "shape_err_deg": 0.892,
+      "visible_mark_deg": 0.892,
+      "seed": 9157,
+      "rounds": 2,
+      "picks": [
+        "G",
+        "R",
+        "G",
+        "R"
+      ],
+      "path": "checks/clean/swap/report.json"
+    },
+    {
+      "group": "clean",
+      "case": "trio",
+      "passed": true,
+      "stable": 30,
+      "max_mm": 3.264,
+      "shape_err_deg": 0.729,
+      "visible_mark_deg": 0.729,
+      "seed": 9157,
+      "rounds": 2,
+      "picks": [
+        "R",
+        "B",
+        "G"
+      ],
+      "path": "checks/clean/trio/report.json"
+    },
+    {
+      "group": "normal",
+      "case": "five",
+      "passed": true,
+      "stable": 30,
+      "max_mm": 2.842,
+      "shape_err_deg": 2.845,
+      "visible_mark_deg": 1.262,
+      "seed": 9157,
+      "rounds": 2,
+      "picks": [
+        "B",
+        "R",
+        "G",
+        "Y"
+      ],
+      "path": "checks/normal/five/report.json"
+    },
+    {
+      "group": "normal",
+      "case": "four",
+      "passed": true,
+      "stable": 30,
+      "max_mm": 3.489,
+      "shape_err_deg": 4.104,
+      "visible_mark_deg": 0.742,
+      "seed": 9157,
+      "rounds": 2,
+      "picks": [
+        "B",
+        "R",
+        "Y",
+        "G"
+      ],
+      "path": "checks/normal/four/report.json"
+    },
+    {
+      "group": "normal",
+      "case": "mark",
+      "passed": true,
+      "stable": 30,
+      "max_mm": 1.528,
+      "shape_err_deg": 2.414,
+      "visible_mark_deg": 2.414,
+      "seed": 9157,
+      "rounds": 1,
+      "picks": [
+        "G"
+      ],
+      "path": "checks/normal/mark/report.json"
+    },
+    {
+      "group": "normal",
+      "case": "six",
+      "passed": true,
+      "stable": 30,
+      "max_mm": 3.025,
+      "shape_err_deg": 3.664,
+      "visible_mark_deg": 1.5,
+      "seed": 9157,
+      "rounds": 4,
+      "picks": [
+        "R",
+        "G",
+        "P",
+        "Y",
+        "C",
+        "B",
+        "Y",
+        "C"
+      ],
+      "path": "checks/normal/six/report.json"
+    },
+    {
+      "group": "normal",
+      "case": "swap",
+      "passed": true,
+      "stable": 30,
+      "max_mm": 2.312,
+      "shape_err_deg": 2.454,
+      "visible_mark_deg": 1.641,
+      "seed": 9157,
+      "rounds": 2,
+      "picks": [
+        "G",
+        "R",
+        "G",
+        "R"
+      ],
+      "path": "checks/normal/swap/report.json"
+    },
+    {
+      "group": "normal",
+      "case": "trio",
+      "passed": true,
+      "stable": 30,
+      "max_mm": 3.387,
+      "shape_err_deg": 3.008,
+      "visible_mark_deg": 3.008,
+      "seed": 9157,
+      "rounds": 2,
+      "picks": [
+        "R",
+        "B",
+        "G"
+      ],
+      "path": "checks/normal/trio/report.json"
+    },
+    {
+      "group": "v2home",
+      "case": "six",
+      "passed": true,
+      "stable": 30,
+      "max_mm": 3.862,
+      "shape_err_deg": 2.135,
+      "visible_mark_deg": 1.149,
+      "seed": 18421,
+      "rounds": 4,
+      "picks": [
+        "R",
+        "G",
+        "P",
+        "Y",
+        "C",
+        "B",
+        "Y",
+        "C"
+      ],
+      "path": "checks/v2home/six/report.json"
+    },
+    {
+      "group": "v2home",
+      "case": "swap",
+      "passed": true,
+      "stable": 30,
+      "max_mm": 1.887,
+      "shape_err_deg": 0.544,
+      "visible_mark_deg": 0.544,
+      "seed": 18421,
+      "rounds": 2,
+      "picks": [
+        "G",
+        "R",
+        "G",
+        "R"
+      ],
+      "path": "checks/v2home/swap/report.json"
+    },
+    {
+      "group": "v2home",
+      "case": "trio",
+      "passed": true,
+      "stable": 30,
+      "max_mm": 3.264,
+      "shape_err_deg": 2.175,
+      "visible_mark_deg": 0.464,
+      "seed": 18421,
+      "rounds": 2,
+      "picks": [
+        "R",
+        "B",
+        "G"
+      ],
+      "path": "checks/v2home/trio/report.json"
+    },
+    {
+      "group": "plain",
+      "case": "six",
+      "passed": true,
+      "stable": 30,
+      "max_mm": 3.281,
+      "shape_err_deg": 1.089,
+      "visible_mark_deg": null,
+      "seed": 9157,
+      "rounds": 4,
+      "picks": [
+        "R",
+        "G",
+        "P",
+        "B",
+        "C",
+        "B",
+        "Y"
+      ],
+      "path": "checks/plain/six/report.json"
+    },
+    {
+      "group": "plain",
+      "case": "trio",
+      "passed": true,
+      "stable": 30,
+      "max_mm": 3.211,
+      "shape_err_deg": 0.67,
+      "visible_mark_deg": null,
+      "seed": 9157,
+      "rounds": 2,
+      "picks": [
+        "R",
+        "B",
+        "G"
+      ],
+      "path": "checks/plain/trio/report.json"
+    },
+    {
+      "group": "novel",
+      "case": "five",
+      "passed": true,
+      "stable": 30,
+      "max_mm": 2.447,
+      "shape_err_deg": 1.181,
+      "visible_mark_deg": 1.01,
+      "seed": 67243,
+      "rounds": 3,
+      "picks": [
+        "R",
+        "P",
+        "B",
+        "G",
+        "Y"
+      ],
+      "path": "checks/novel/five/report.json"
+    },
+    {
+      "group": "novel",
+      "case": "four",
+      "passed": true,
+      "stable": 30,
+      "max_mm": 2.539,
+      "shape_err_deg": 1.216,
+      "visible_mark_deg": 0.543,
+      "seed": 67243,
+      "rounds": 2,
+      "picks": [
+        "R",
+        "B",
+        "Y",
+        "G"
+      ],
+      "path": "checks/novel/four/report.json"
+    },
+    {
+      "group": "novel",
+      "case": "mark",
+      "passed": true,
+      "stable": 30,
+      "max_mm": 1.751,
+      "shape_err_deg": 1.003,
+      "visible_mark_deg": 1.003,
+      "seed": 67243,
+      "rounds": 1,
+      "picks": [
+        "G"
+      ],
+      "path": "checks/novel/mark/report.json"
+    },
+    {
+      "group": "novel",
+      "case": "six",
+      "passed": true,
+      "stable": 30,
+      "max_mm": 2.462,
+      "shape_err_deg": 1.646,
+      "visible_mark_deg": 1.646,
+      "seed": 67243,
+      "rounds": 5,
+      "picks": [
+        "R",
+        "G",
+        "P",
+        "C",
+        "B",
+        "C",
+        "Y",
+        "B",
+        "Y"
+      ],
+      "path": "checks/novel/six/report.json"
+    },
+    {
+      "group": "novel",
+      "case": "trio",
+      "passed": true,
+      "stable": 30,
+      "max_mm": 2.384,
+      "shape_err_deg": 1.85,
+      "visible_mark_deg": 1.019,
+      "seed": 67243,
+      "rounds": 2,
+      "picks": [
+        "R",
+        "B",
+        "G"
+      ],
+      "path": "checks/novel/trio/report.json"
+    },
+    {
+      "group": "unseen",
+      "case": "four",
+      "passed": true,
+      "stable": 30,
+      "max_mm": 2.598,
+      "shape_err_deg": 3.769,
+      "visible_mark_deg": 1.154,
+      "seed": 50817,
+      "rounds": 3,
+      "picks": [
+        "R",
+        "G",
+        "Y",
+        "B",
+        "Y"
+      ],
+      "path": "checks/unseen/four/report.json"
+    },
+    {
+      "group": "unseen",
+      "case": "six",
+      "passed": true,
+      "stable": 30,
+      "max_mm": 3.19,
+      "shape_err_deg": 2.696,
+      "visible_mark_deg": 2.696,
+      "seed": 50817,
+      "rounds": 4,
+      "picks": [
+        "R",
+        "G",
+        "P",
+        "B",
+        "C",
+        "Y",
+        "B",
+        "Y"
+      ],
+      "path": "checks/unseen/six/report.json"
+    },
+    {
+      "group": "unseen",
+      "case": "trio",
+      "passed": true,
+      "stable": 30,
+      "max_mm": 2.301,
+      "shape_err_deg": 1.839,
+      "visible_mark_deg": 0.48,
+      "seed": 50817,
+      "rounds": 2,
+      "picks": [
+        "R",
+        "B",
+        "G"
+      ],
+      "path": "checks/unseen/trio/report.json"
+    }
+  ]
+}

@@ -1,4 +1,8 @@
-# SO-101 · Lift、Stack 与 Sort
+# SO-101 · Lift、Stack、Sort 与照片复原
+
+**[自定义任务 · 看照片复原 3～6 块积木](src/custom/README.md)**　给出目标照片，打乱积木，再由上层 PPO 和下层 Q 网络协作复原。附源码、权重、训练记录和 10 个仿真测试用例。
+
+## 三个基础任务
 
 [演示视频 · 40 秒](https://github.com/a22886/track1/releases/download/track1-basic-20261229/SO101-Basics.mp4) · [实验报告 PDF](https://github.com/a22886/track1/releases/download/track1-basic-20261229/SO101-experiments.pdf) · [完整复现包](https://github.com/a22886/track1/releases/download/track1-basic-20261229/Track1-Basic.zip) · [发布页](https://github.com/a22886/track1/releases/tag/track1-basic-20261229)
 
