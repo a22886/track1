@@ -1,6 +1,6 @@
 # SO-101 · Lift、Stack、Sort 与照片复原
 
-**[自定义任务 · 看照片复原 3～6 块积木](src/custom/README.md)**　给出目标照片，打乱积木，再由上层 PPO 和下层 Q 网络协作复原。附源码、权重、训练记录和 10 个仿真测试用例。
+**[自定义任务 · 看照片复原 3～6 块积木](src/custom/README.md)**　给出目标照片，打乱积木，再由上层 PPO 和下层 Q 网络协作复原。[10 个 SAPIEN 仿真用例](src/custom/Lower/joint_tests.json)完成 **8 个**，含拆塔换位和印字方向复原。附源码、权重、训练记录与复现实验方法。自定义任务尚未通过实机验证。
 
 [下载六块复原演示 · 75 秒 · 1080p](https://github.com/a22886/track1/releases/download/photo-restore-v1/SO101-Photo-Restoration-v2.mp4) · [GitHub 发布页](https://github.com/a22886/track1/releases/tag/photo-restore-v1)
 

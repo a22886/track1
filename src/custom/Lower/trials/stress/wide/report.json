@@ -1,0 +1,16 @@
+{
+  "case": "wide",
+  "success": false,
+  "stage": "capture",
+  "error": "Uncertain stack level for G. Show more of each color.",
+  "seed": 58513,
+  "noise": "normal",
+  "commands": 0,
+  "policy": "9bc744b9dc120b6ca8147494df700e979e68231f2878c54811751d46a8f5943c+7d2ecb35bd101f80d2bb38ebc13454f7156c3b9a97677e965868cd20ce2c6e31",
+  "letters": true,
+  "novel": true,
+  "console_home": true,
+  "launches": [
+
+  ]
+}

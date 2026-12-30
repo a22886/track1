@@ -2,13 +2,25 @@
 
 [下载六块复原演示 · 75 秒 · 1080p](https://github.com/a22886/track1/releases/download/photo-restore-v1/SO101-Photo-Restoration-v2.mp4) · [GitHub 发布页](https://github.com/a22886/track1/releases/tag/photo-restore-v1)
 
-**视频导览**　开场展示目标、打乱后的桌面与训练曲线。00:13 开始六次抓放，00:46 回看最后一块的抓取与旋转，00:50 展示等待、闭爪、抬升的下层决策，01:10 对照复原结果。[这局的仿真位姿](Lower/poses.npz)与[指令记录](Lower/decisions.json)已一同保存。
-
 给机械臂看一张目标照片，把桌面上的 **3～6 块不同颜色的积木**打乱，再让它根据当前画面把积木放回目标位置。除了平移，还需要判断谁叠在谁上面、何时先拆塔腾位置、怎样把顶面的字母或数字转回原来的方向。目标位置采用桌面连续坐标。
+
+**视频导览**　开场展示目标、打乱后的桌面与训练曲线。00:13 开始六次抓放，00:46 回看最后一块的抓取与旋转，00:50 展示等待、闭爪、抬升的下层决策，01:10 对照复原结果。[这局的仿真位姿](Lower/poses.npz)与[指令记录](Lower/decisions.json)已一同保存。
 
 | 目标照片 | 打乱后 | 仿真复原结果 |
 | --- | --- | --- |
 | ![目标](Direct/goal.png) | ![打乱](Direct/shuffled.png) | ![复原](Lower/finish.png) |
+
+## 一次搬运怎么完成
+
+演示前四次搬运先将红、蓝、青、紫四块放到目标位置。第五次由左臂把黄块叠到蓝块上，最后由右臂把绿块叠到红块上。上层共发出 6 组抓放指令和 1 条停止指令。
+
+```text
+PICK LEFT Y  → STACK B → RELEASE
+PICK RIGHT G → STACK R → RELEASE
+STOP
+```
+
+[上层](RestoreKit/direct.py)根据两张照片中识别出的物体关系选指令。[下层](RestoreKit/skill_q.py)在一次搬运中多次重选短动作，例如先下降、闭爪、抬升，再平移、下降和松开。旋转角度由目标与当前姿态的差值换算。
 
 ## 怎么运行
 
@@ -52,6 +64,13 @@ python RestoreKit/restore_console.py --console /path/to/robot_console --simulate
 
 单独评估上层时，2～6 块各测 512 局，最终 PPO 在简化环境中完成 2,133/2,560 局。该指标只衡量指令规划，不涵盖真实抓放。[分块数结果](Direct/evaluation.json)
 
+| 上层独立评测 | 2 块 | 3 块 | 4 块 | 5 块 | 6 块 |
+|---|---:|---:|---:|---:|---:|
+| 完成局数 / 512 | 498 | 483 | 450 | 401 | 301 |
+| 完成率 | 97.3% | 94.3% | 87.9% | 78.3% | 58.8% |
+
+积木越多，上层独立评测的成功率越低。六块视频选自成功的宽间距场景。拥挤布局和堆叠遮挡仍是后续要解决的问题。
+
 ## 复现训练
 
 在 `src/custom` 下使用装有 PyTorch、NumPy、Pillow 和 OpenCV 的环境。原实验使用 PyTorch 2.10.0。下面的命令把新结果放入 `runs/`，不覆盖随仓库发布的权重。PPO 训练要求输出目录尚不存在。
@@ -78,6 +97,55 @@ python vision_train.py runs/cache --out runs/vision --epochs 18 --seed 20261217
 ```
 
 视觉导出文件为 `runs/vision/vision.npz`。训练日志包含原随机种子和超参数，跨设备或库版本重训时结果可能有差异。
+
+## 复核原始记录
+
+在 `src/custom` 下运行以下命令，无需课程控制台和 GPU。
+
+```bash
+python skill_audit.py Lower/trials --out runs/audit
+```
+
+脚本读取 [7 个常规用例](Lower/trials/check2) 和 [3 个压力用例](Lower/trials/stress)。它核对策略权重摘要、上层指令得分与选择、下层网络重算的 Q 值、抓取检查和最终稳定性，把统计写入 `runs/audit/joint_tests.json`。预期末行是 `passed 8 of 10`。这一步复核已保存的执行记录，不会启动新的物理仿真。
+
+## 重新运行物理仿真
+
+[场景与物理控制](physics) · [评测入口](restore_bench.py) · [演示采集](skill_record.py)
+
+1. 使用带 Vulkan 图形驱动的机器，安装 `sapien==3.0.3`、`scipy`、`transforms3d`、`numpy`、`opencv-python`、`pillow` 和课程 v2 的依赖。本次复现使用 Windows、Python 3.13 与课程原版 `track1_robot_console_v2.zip`。解压课程包，找到同时包含 `policy_adapter.py` 和 `console_simulation.py` 的 `scripts` 目录。
+2. 下载 [原始 SO-101 模型与网格](https://github.com/a22886/track1/releases/download/photo-restore-v1/SO101-photo-sim-assets.zip)，将其中的 `SO101` 文件夹解压到 `src/custom/runs/`。也可直接使用课程 `track1_reference_scripts/assets/SO101`。默认回退到基础任务的简化网格，可能影响视觉和接触结果。复现原实验请明确指定原版目录。
+3. 新字体场景用到 `GOTHICB.ttf`、`cambriab.ttf`、`trebucbi.ttf`。默认从 Windows 字体目录读取，也可设置 `TRACK1_FONTS`。场景只连接模拟器，适配器用 Sort 的双臂接口，启用 Normalized。
+
+下面以 PowerShell 为例，替换第一行的课程路径。
+
+```powershell
+$scripts = "C:\path\to\robot_console\scripts"
+$env:TRACK1_SO101 = (Resolve-Path "runs/SO101").Path
+python skill_record.py runs/playback --scripts "$scripts"
+```
+
+该命令以种子 67243 复跑视频中的六块场景。输出包含 `runs/playback/commands.json`、`poses.npz` 和 `wide/report.json`。原环境的末行是 `6 360 decisions verified`。模型训练使用简化环境，完整物理仿真用于评估。
+
+其他场景可单独运行，例如拆塔换位。
+
+```powershell
+python restore_bench.py "$scripts" --ppo RestoreKit/actor.npz --lower-rl RestoreKit/skill.npz --case swap --seed 67243 --novel --console-home --noise mild --runs 8 --out runs/check2
+```
+
+将 `--case` 换成 `trio`、`four`、`five`、`wide`、`swap`、`mark`、`six` 即可复测七个常规布局。三项压力测试用 `trio`、`swap`、`wide`，改为 `--seed 58513 --noise normal --out runs/stress`。未完成的用例会写报告并以非零状态退出，统计时保留这些用例。
+
+[判定代码](physics/table.py)检查每块中心距目标不超过 6 mm、堆叠上下层中心相差不超过 5 mm，同时检查高度、支撑接触、夹爪脱离和速度。策略需发出停止指令，最终状态连续稳定 30 步，各块轮廓角度及可见顶面图案的方向误差不超过 8°。物理真值只用于仿真生成与验收。
+
+## 用原始轨迹重新生成演示
+
+无需启动课程控制台。保持上面的网格路径，安装 PyAV，并备好 `NotoSansSC-VF.ttf` 和 `CascadiaMono.ttf`。第一行用 SAPIEN 渲染旁观视角，第二行合成字幕、曲线和音频。先用预览命令生成 12 个样例画面。
+
+```bash
+python Lower/demo_views.py Lower runs/views --preview
+python Lower/demo_edit.py Lower runs/views --preview
+```
+
+两行都去掉 `--preview` 可生成完整视频 `Lower/SO101-Photo-Restoration-v2.mp4`。合成脚本针对仓库内的这局演示，核对策略摘要和动作日志。视频中的动作高亮表示执行进度，三条上层指令在每次搬运前已经生成。
 
 ## 交接时先看这里
 
